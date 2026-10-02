@@ -73,6 +73,20 @@ python3 scripts/build.py --report   # → site/data/contracts.json, meta.json。
 | `site/data/contracts.json` | 契約の一覧（列名は `cols`。`pl` 場所・対象、`pp` 紙面に印刷された頁）、会社の一覧（原本での書き方つき）、資料ごとの追加項目（`extra`: 理由・見積の一覧・予定価格など）、会社のつなぎ（`links`） |
 | `site/data/meta.json` | 年度、分野、場所・対象、施設名の候補、資料ごとの件数と期間、PDFごとの件数、検算の集計 |
 | `site/app.js`／`lib.js`／`icons.js` | 画面の組み立てとルーター／書式とグラフの部品／分野の絵 |
+| `scripts/brand.py` | アイコン類を作る（下の「アイコンとOGP画像」） |
+| `site/favicon.svg`・`favicon.ico`・`apple-touch-icon.png`・`img/icons/`・`manifest.webmanifest`・`ogp.png` | `brand.py` が作ったもの。手で直さず、`brand.py` を直して作り直す |
+
+## アイコンとOGP画像
+
+```bash
+python3 scripts/brand.py
+```
+
+- 作るもの: ブラウザのタブのアイコン（`favicon.svg`・`favicon.ico`）、iPhone のホーム画面のアイコン（`apple-touch-icon.png`）、Android などのアイコン（`img/icons/` の 192・512 と、切り抜き用の maskable）、`manifest.webmanifest`、リンクを貼ったときの画像（`ogp.png`、1200×630）。
+- 絵は、ヘッダーのロゴ（契約書と朱色の丸）を紺色の地に置いたもの。OGP画像は、ホームの最初の画面と同じ見出しと、`site/icons.js` の分野の絵。色は `site/styles.css` の明るい画面と同じ。
+- Google Chrome を画面なしで動かして PNG にする（この Mac に入っている Chrome を使う。ほかに入れるものは無い）。Chrome の窓は幅500pxより小さくできないので、アイコンは 512×512 で書き出してから `sips` で縮めている。
+- `site/index.html` の `<head>` の指定（`<link rel="icon">`、`og:image` など）と組になっている。OGP画像のURLは公開先のアドレスをじかに書いているので、公開先を変えるときは `index.html` と `brand.py` の両方を直す。
+- 見出しやサイトの名前を変えたら、`brand.py` の文も合わせて作り直す。SNS 側は古い画像をしばらく覚えていることがある。
 
 ## 画面
 
