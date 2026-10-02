@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>せたがや 契約まる見え</title>
+<meta name="description" content="世田谷区の契約を、分野・会社・年度からさがせるようにした非公式の可視化サイトです。随意契約、見積合せ、入札で決めた工事の一部について、どの会社といくらで契約しているかを、区の公表資料まで戻って確かめられます。">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://keiyaku.civictech-setagaya.org/">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#app">本文へスキップ</a>
+
+<header class="site-header">
+  <a class="brand" href="#/" aria-label="せたがや 契約まる見え ホーム">
+    <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+      <path class="w" d="M8 4h18l8 8v24H8z"/>
+      <path class="n" d="M26 4v8h8M14 16h10M14 22h14M14 28h6"/>
+      <circle class="a" cx="28" cy="29" r="5.500"/>
+    </svg>
+    <span class="brand-text"><span class="brand-small">せたがや</span><span class="brand-main">契約まる見え</span></span>
+  </a>
+  <nav class="year-switch" id="yearSwitch" aria-label="年度の切りかえ"></nav>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteNav"><span aria-hidden="true">☰</span> メニュー</button>
+  <nav class="site-nav" id="siteNav" aria-label="メインメニュー">
+    <a href="#/" data-nav="home">ホーム</a>
+    <a href="#/fields" data-nav="field">分野</a>
+    <a href="#/companies" data-nav="company">会社</a>
+    <a href="#/find" data-nav="find">さがす</a>
+    <a href="#/trend" data-nav="trend">年度でくらべる</a>
+    <a href="#/about" data-nav="about">サイトについて</a>
+  </nav>
+</header>
+
+<main id="app" tabindex="-1">
+  <p class="loading">データを読み込んでいます…</p>
+</main>
+
+<footer class="site-footer">
+  <p><strong>非公式サイトです。</strong>世田谷区が運営するものではありません。</p>
+  <p>のっているのは、区が公表している4つの資料の契約です（随意契約の物品・委託と工事、見積合せ、予定価格3,000万円〜1億8,000万円の工事）。そのほかの入札と、金額の小さい契約は入っていません。正確な内容は、世田谷区の
+    <a href="https://www.city.setagaya.lg.jp/kuseijouhou/keiyakunyuusatsu/category/11978.html" target="_blank" rel="noopener">契約状況</a>のページでご確認ください。</p>
+  <p class="muted">出典: 世田谷区「随意契約締結状況（物品購入・委託等）」「随意契約締結状況（工事請負契約）」「見積合せ結果」「工事請負契約締結状況」のPDFを読み取って作成。金額の多い・少ないや、契約の相手は、良い・悪いを表すものではありません。</p>
+  <p class="muted">工事CSVの照合・補完には、世田谷区「<a href="https://www.city.setagaya.lg.jp/02234/8001.html" target="_blank" rel="noopener">随意契約締結状況（工事請負契約）</a>」のオープンデータ（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>）を加工して利用しています。原著作権者は世田谷区です。抽出・表記統一・分類・集計は本サイトによるもので、世田谷区が作成・承認したものではありません。</p>
+</footer>
+
+<div id="tooltip" class="tooltip" role="status" aria-live="polite" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

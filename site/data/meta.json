@@ -1,0 +1,3332 @@
+{
+ "built": "2026-10-02",
+ "page": "https://www.city.setagaya.lg.jp/02234/8002.html",
+ "years": [
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "partial": {
+  "2026": [
+   4,
+   5
+  ]
+ },
+ "floors": {
+  "2023": [
+   500000
+  ],
+  "2024": [
+   500000
+  ],
+  "2025": [
+   500000
+  ],
+  "2026": [
+   1000000
+  ]
+ },
+ "titleLimit": 64,
+ "categories": [
+  {
+   "id": "koji",
+   "name": "工事",
+   "en": "CONSTRUCTION",
+   "lead": "建物の改修、道路や公園の工事と、そのための設計",
+   "words": [],
+   "bySource": true
+  },
+  {
+   "id": "kyushoku",
+   "name": "給食",
+   "en": "LUNCH",
+   "lead": "学校や保育園の給食をつくる・はこぶ",
+   "words": [
+    "調理業務",
+    "給食",
+    "調理委託",
+    "調理等",
+    "配膳",
+    "食材",
+    "牛乳"
+   ]
+  },
+  {
+   "id": "seiso",
+   "name": "清掃",
+   "en": "CLEANING",
+   "lead": "建物や道、公園のそうじ",
+   "words": [
+    "清掃業務",
+    "清掃委託",
+    "清掃作業",
+    "清掃等",
+    "清掃及び",
+    "日常清掃",
+    "定期清掃",
+    "清掃(",
+    "清掃・"
+   ],
+   "skip": [
+    "清掃事務所",
+    "清掃・リサイクル普及啓発施設管理",
+    "清掃工場",
+    "清掃車",
+    "清掃一部事務組合",
+    "清掃協議会"
+   ]
+  },
+  {
+   "id": "system",
+   "name": "システム・通信",
+   "en": "SYSTEM",
+   "lead": "区の仕事を動かすコンピューターや回線",
+   "words": [
+    "システム",
+    "ソフト",
+    "ネットワーク",
+    "サーバ",
+    "クラウド",
+    "ライセンス",
+    "回線",
+    "データセンター",
+    "ホームページ",
+    "ウェブ",
+    "Web",
+    "WEB",
+    "ICT",
+    "DX",
+    "アプリ",
+    "端末",
+    "パソコン",
+    "タブレット",
+    "情報化基盤",
+    "RPA",
+    "AI",
+    "デジタル",
+    "Wi-Fi",
+    "WiFi",
+    "LAN",
+    "SaaS",
+    "通信",
+    "オンライン",
+    "プログラム",
+    "データベース",
+    "セキュリティ",
+    "ドメイン",
+    "GIS",
+    "LINE",
+    "SNS",
+    "チャット",
+    "LGWAN",
+    "マイナンバー",
+    "標準準拠",
+    "標準化",
+    "中間DB",
+    "Microsoft",
+    "インターネット",
+    "メール",
+    "複合機",
+    "プリンタ",
+    "電算",
+    "ICカード",
+    "キャッシュレス",
+    "IT",
+    "PC",
+    "電子申請",
+    "電子化",
+    "電子自治体",
+    "電子計算",
+    "電子契約",
+    "電子入札",
+    "電子決裁",
+    "電子黒板",
+    "電子書籍",
+    "電子図書",
+    "iMap",
+    "ルーター",
+    "キッティング",
+    "BWA",
+    "VDI",
+    "Exchange"
+   ],
+   "skip": [
+    "デジタルギフト",
+    "デジタルポイントラリー",
+    "電子ポイント"
+   ]
+  },
+  {
+   "id": "keibi",
+   "name": "警備・見守り",
+   "en": "SECURITY",
+   "lead": "建物の警備、まちのパトロール",
+   "words": [
+    "警備",
+    "パトロール",
+    "防犯",
+    "非常通報",
+    "見守り",
+    "巡回",
+    "誘導",
+    "安全対策"
+   ]
+  },
+  {
+   "id": "gomi",
+   "name": "ごみ・リサイクル",
+   "en": "RECYCLE",
+   "lead": "ごみや資源を集めて、はこんで、処理する",
+   "words": [
+    "廃棄物",
+    "資源",
+    "ごみ",
+    "ゴミ",
+    "粗大",
+    "リサイクル",
+    "古紙",
+    "回収",
+    "収集",
+    "清掃事務所",
+    "清掃工場",
+    "清掃車",
+    "不燃",
+    "可燃",
+    "びん",
+    "ペットボトル",
+    "不法投棄",
+    "し尿",
+    "処分",
+    "処理委託",
+    "処理業務"
+   ]
+  },
+  {
+   "id": "insatsu",
+   "name": "印刷・おしらせ",
+   "en": "PRINT",
+   "lead": "通知やお知らせを刷って、とどける",
+   "words": [
+    "印刷",
+    "広報",
+    "封入",
+    "封緘",
+    "発送",
+    "郵送",
+    "配布",
+    "区のおしらせ",
+    "ポスティング",
+    "製本",
+    "チラシ",
+    "パンフレット",
+    "冊子",
+    "動画",
+    "配送",
+    "新聞",
+    "番組",
+    "放送委託",
+    "区議会だより",
+    "製作委託",
+    "原稿作成"
+   ]
+  },
+  {
+   "id": "kenko",
+   "name": "健康・医療",
+   "en": "HEALTH",
+   "lead": "健診、予防接種、休日の診療、衛生",
+   "words": [
+    "健診",
+    "検診",
+    "健康診査",
+    "予防接種",
+    "ワクチン",
+    "医療",
+    "保健",
+    "調剤",
+    "歯科",
+    "がん",
+    "感染",
+    "妊婦",
+    "産後",
+    "母子",
+    "健康",
+    "診療",
+    "看護",
+    "医師",
+    "薬",
+    "精神",
+    "検便",
+    "栄養",
+    "食品衛生",
+    "ねずみ",
+    "害虫",
+    "動物",
+    "犬",
+    "猫",
+    "連携医",
+    "歯周",
+    "フッ素",
+    "口腔",
+    "衛生",
+    "メンタルヘルス",
+    "結核",
+    "糞便",
+    "保菌",
+    "検査センター",
+    "放射性物質"
+   ]
+  },
+  {
+   "id": "kosodate",
+   "name": "子ども・子育て",
+   "en": "CHILD",
+   "lead": "保育園、児童館、学童クラブ、子育ての支え",
+   "words": [
+    "保育",
+    "児童",
+    "子ども",
+    "こども",
+    "子育て",
+    "BOP",
+    "学童",
+    "幼稚園",
+    "青少年",
+    "若者",
+    "ひとり親",
+    "里親",
+    "プレーパーク",
+    "ひろば",
+    "ベビー",
+    "乳幼児",
+    "養育",
+    "遊び場",
+    "子供",
+    "乳児",
+    "あそび",
+    "プレーリヤカー",
+    "多胎",
+    "ファミリー・アテンダント",
+    "小学生",
+    "バースデーサポート",
+    "外遊び",
+    "意見表明"
+   ]
+  },
+  {
+   "id": "fukushi",
+   "name": "福祉・介護",
+   "en": "WELFARE",
+   "lead": "高齢の人、障害のある人、くらしに困った人の支え",
+   "words": [
+    "高齢",
+    "介護",
+    "障害",
+    "福祉",
+    "認知症",
+    "生活困窮",
+    "生活保護",
+    "手話",
+    "あんしんすこやか",
+    "成年後見",
+    "敬老",
+    "ふれあい",
+    "就労支援",
+    "自立支援",
+    "ホームレス",
+    "路上生活",
+    "要約筆記",
+    "点字",
+    "車いす",
+    "シルバー",
+    "居住支援",
+    "被保護",
+    "受給者",
+    "ひきこもり",
+    "女性",
+    "DV",
+    "人権",
+    "男女共同",
+    "生活協力員",
+    "理美容",
+    "救急代理通報",
+    "マッサージ",
+    "エンパワメント",
+    "ケアラー",
+    "器具取付"
+   ]
+  },
+  {
+   "id": "gakko",
+   "name": "学校・学び",
+   "en": "SCHOOL",
+   "lead": "学校の運営、図書館、文化財、まなびの場",
+   "words": [
+    "学校",
+    "小学校",
+    "中学校",
+    "教育",
+    "図書館",
+    "図書",
+    "学習",
+    "英語",
+    "文化財",
+    "民家園",
+    "教科書",
+    "副読本",
+    "授業",
+    "生徒",
+    "校外",
+    "移動教室",
+    "修学旅行",
+    "水泳",
+    "部活動",
+    "不登校",
+    "ほっとスクール",
+    "教員",
+    "学力",
+    "郷土資料",
+    "美術館",
+    "文学館",
+    "音楽",
+    "鑑賞",
+    "観劇",
+    "STEAM",
+    "奨学",
+    "市民大学"
+   ]
+  },
+  {
+   "id": "machi",
+   "name": "道路・まちづくり",
+   "en": "TOWN",
+   "lead": "道路、橋、電線の地中化、用地、まちの計画",
+   "words": [
+    "道路",
+    "街路",
+    "用地",
+    "測量",
+    "橋",
+    "電線",
+    "無電柱",
+    "都市計画",
+    "地区計画",
+    "街づくり",
+    "まちづくり",
+    "自転車",
+    "駐車",
+    "連続立体",
+    "下水",
+    "河川",
+    "交通",
+    "住宅",
+    "建築",
+    "空き家",
+    "空家",
+    "区道",
+    "号線",
+    "土木",
+    "舗装",
+    "街路灯",
+    "駅",
+    "バス",
+    "補償",
+    "不動産鑑定",
+    "登記",
+    "境界",
+    "地籍",
+    "屋外広告",
+    "景観",
+    "耐震",
+    "雨水",
+    "水路",
+    "擁壁"
+   ],
+   "skip": [
+    "まちづくりセンター",
+    "街路樹"
+   ]
+  },
+  {
+   "id": "midori",
+   "name": "公園・みどり",
+   "en": "GREEN",
+   "lead": "公園や緑道の手入れ、樹木、農のこと",
+   "words": [
+    "公園",
+    "緑道",
+    "緑地",
+    "みどり",
+    "樹木",
+    "剪定",
+    "花壇",
+    "除草",
+    "草刈",
+    "苗圃",
+    "農",
+    "植栽",
+    "植木",
+    "保存樹",
+    "広場",
+    "緑化",
+    "自然",
+    "生きもの",
+    "遊具",
+    "花と緑",
+    "腐葉土",
+    "環境サポーター",
+    "街路樹",
+    "刈込"
+   ]
+  },
+  {
+   "id": "bosai",
+   "name": "防災",
+   "en": "DISASTER",
+   "lead": "災害へのそなえ、避難所、備蓄",
+   "words": [
+    "防災",
+    "災害",
+    "避難",
+    "備蓄",
+    "水害",
+    "風水害",
+    "震災",
+    "消防",
+    "消火",
+    "AED",
+    "救護",
+    "危機管理",
+    "無線",
+    "水防"
+   ]
+  },
+  {
+   "id": "shisetsu",
+   "name": "建物・設備",
+   "en": "FACILITY",
+   "lead": "庁舎や施設の管理、点検、修理、電気",
+   "words": [
+    "保守",
+    "点検",
+    "設備",
+    "空調",
+    "エレベーター",
+    "エレベータ",
+    "改修",
+    "修繕",
+    "修理",
+    "整備",
+    "総合管理",
+    "施設管理",
+    "維持管理",
+    "管理業務",
+    "管理運営",
+    "管理委託",
+    "電気需給",
+    "電力",
+    "ガス",
+    "設計",
+    "工事",
+    "ろ過",
+    "ボイラー",
+    "シャッター",
+    "自動ドア",
+    "受水槽",
+    "貯水槽",
+    "水質",
+    "移転",
+    "引越",
+    "解体",
+    "設置",
+    "取替",
+    "庁舎",
+    "運転",
+    "部品交換",
+    "交換作業",
+    "交換委託",
+    "交換等",
+    "交換業務",
+    "門扉",
+    "定期検査",
+    "監視",
+    "放送設備"
+   ]
+  },
+  {
+   "id": "chiiki",
+   "name": "地域・文化・しごと",
+   "en": "COMMUNITY",
+   "lead": "イベント、スポーツ、産業、ふるさと納税など",
+   "words": [
+    "イベント",
+    "まつり",
+    "祭",
+    "スポーツ",
+    "マラソン",
+    "文化",
+    "芸術",
+    "産業",
+    "商店街",
+    "せたがやPay",
+    "ふるさと納税",
+    "返礼品",
+    "観光",
+    "国際",
+    "多文化",
+    "外国人",
+    "通訳",
+    "翻訳",
+    "町会",
+    "自治会",
+    "地域活動",
+    "消費",
+    "創業",
+    "起業",
+    "雇用",
+    "就職",
+    "ポイント",
+    "ボランティア",
+    "平和",
+    "式典",
+    "成人",
+    "二十歳",
+    "花火",
+    "フェスティバル",
+    "表敬訪問",
+    "区民まつり",
+    "区民会館",
+    "姉妹都市",
+    "交流"
+   ]
+  },
+  {
+   "id": "chosa",
+   "name": "調査・計画・研修",
+   "en": "RESEARCH",
+   "lead": "調査、計画づくり、相談、職員の研修",
+   "words": [
+    "調査",
+    "計画",
+    "策定",
+    "分析",
+    "検討",
+    "コンサル",
+    "アンケート",
+    "評価",
+    "監査",
+    "研究",
+    "鑑定",
+    "診断",
+    "アドバイザー",
+    "助言",
+    "相談",
+    "研修",
+    "講座",
+    "講習",
+    "講演",
+    "啓発",
+    "セミナー",
+    "育成",
+    "養成",
+    "検査",
+    "測定"
+   ]
+  },
+  {
+   "id": "jimu",
+   "name": "窓口・事務のてつだい",
+   "en": "OFFICE",
+   "lead": "人の派遣、入力、コールセンター、給付金の事務",
+   "words": [
+    "派遣",
+    "入力",
+    "窓口",
+    "コールセンター",
+    "給付金",
+    "事務",
+    "選挙",
+    "投票",
+    "開票",
+    "集計",
+    "収納",
+    "徴収",
+    "口座振替",
+    "納付",
+    "催告",
+    "税",
+    "国民健康保険",
+    "国保",
+    "年金",
+    "戸籍",
+    "住民票",
+    "証明",
+    "交付",
+    "申請",
+    "審査",
+    "支給",
+    "運営業務",
+    "運営委託",
+    "業務支援",
+    "支援業務",
+    "運送",
+    "運搬",
+    "配達",
+    "輸送",
+    "保管",
+    "車",
+    "翻訳",
+    "タクシー",
+    "公用車",
+    "職員証",
+    "使用許諾",
+    "売却"
+   ]
+  },
+  {
+   "id": "kaimono",
+   "name": "買う・借りる",
+   "en": "GOODS",
+   "lead": "物を買う、機器や車を借りる",
+   "words": [
+    "購入",
+    "賃貸借",
+    "借上",
+    "借入",
+    "リース",
+    "買入",
+    "レンタル",
+    "購読",
+    "利用"
+   ]
+  },
+  {
+   "id": "other",
+   "name": "そのほか",
+   "en": "OTHERS",
+   "lead": "上のどれにも当てはまらなかった契約",
+   "words": []
+  }
+ ],
+ "catNote": "件名に、分野ごとに決めた言葉が入っているかを上から順に調べ、最初に当たった分野に入れています。順番は、はじめが「何をたのんだか」（給食・清掃・システムなど）、次が「だれのため・どこのためか」（健康・子ども・福祉など）、最後が「たのみ方」（調査・事務・買いもの）です。「工事」だけは言葉ではなく、区が工事の契約として公表している資料にのっているかどうかで決めています。",
+ "sources": [
+  {
+   "fy": 2023,
+   "dept": "教育総務課",
+   "month": 4,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z2202304.pdf",
+   "n": 108,
+   "sum": 562625819,
+   "pages": 7,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 教育総務課取扱い分 4月",
+   "file": "z2202304.pdf"
+  },
+  {
+   "fy": 2023,
+   "dept": "教育総務課",
+   "month": 5,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z2202305.pdf",
+   "n": 10,
+   "sum": 34361875,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 教育総務課取扱い分 5月",
+   "file": "z2202305.pdf"
+  },
+  {
+   "fy": 2023,
+   "dept": "教育総務課",
+   "month": 6,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z2202306.pdf",
+   "n": 13,
+   "sum": 64306120,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 教育総務課取扱い分 6月",
+   "file": "z2202306.pdf"
+  },
+  {
+   "fy": 2023,
+   "dept": "教育総務課",
+   "month": 7,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z2202307.pdf",
+   "n": 3,
+   "sum": 7320526,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 教育総務課取扱い分 7月",
+   "file": "z2202307.pdf"
+  },
+  {
+   "fy": 2023,
+   "dept": "教育総務課",
+   "month": 8,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202008.pdf",
+   "n": 6,
+   "sum": 30681530,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 教育総務課取扱い分 8月",
+   "file": "z3202008.pdf"
+  },
+  {
+   "fy": 2023,
+   "dept": "教育総務課",
+   "month": 9,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202009.pdf",
+   "n": 7,
+   "sum": 25852339,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 教育総務課取扱い分 9月",
+   "file": "z3202009.pdf"
+  },
+  {
+   "fy": 2023,
+   "dept": "教育総務課",
+   "month": 10,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202010.pdf",
+   "n": 3,
+   "sum": 8509440,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 教育総務課取扱い分 10月",
+   "file": "z3202010.pdf"
+  },
+  {
+   "fy": 2023,
+   "dept": "教育総務課",
+   "month": 11,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202411.pdf",
+   "missing": true,
+   "n": 0,
+   "sum": 0,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 教育総務課取扱い分 11月",
+   "file": "z3202411.pdf"
+  },
+  {
+   "fy": 2023,
+   "dept": "教育総務課",
+   "month": 12,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202012.pdf",
+   "n": 3,
+   "sum": 4226123,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 教育総務課取扱い分 12月",
+   "file": "z3202012.pdf"
+  },
+  {
+   "fy": 2023,
+   "dept": "教育総務課",
+   "month": 1,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202401.pdf",
+   "n": 6,
+   "sum": 28533002,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 教育総務課取扱い分 1月",
+   "file": "z3202401.pdf"
+  },
+  {
+   "fy": 2023,
+   "dept": "教育総務課",
+   "month": 2,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202402.pdf",
+   "n": 5,
+   "sum": 39241540,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 教育総務課取扱い分 2月",
+   "file": "z3202402.pdf"
+  },
+  {
+   "fy": 2023,
+   "dept": "教育総務課",
+   "month": 3,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202403_1.pdf",
+   "n": 6,
+   "sum": 69520550,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 教育総務課取扱い分 3月",
+   "file": "z3202403_1.pdf"
+  },
+  {
+   "fy": 2023,
+   "dept": "経理課",
+   "month": 4,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20230430_070903.pdf",
+   "n": 992,
+   "sum": 35160386527,
+   "pages": 59,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 経理課取扱い分 4月",
+   "file": "z20230430_070903.pdf"
+  },
+  {
+   "fy": 2023,
+   "dept": "経理課",
+   "month": 5,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20230531.pdf",
+   "n": 51,
+   "sum": 2446483756,
+   "pages": 3,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 経理課取扱い分 5月",
+   "file": "z20230531.pdf"
+  },
+  {
+   "fy": 2023,
+   "dept": "経理課",
+   "month": 6,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20230630.pdf",
+   "n": 73,
+   "sum": 701399343,
+   "pages": 5,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 経理課取扱い分 6月",
+   "file": "z20230630.pdf"
+  },
+  {
+   "fy": 2023,
+   "dept": "経理課",
+   "month": 7,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20230731.pdf",
+   "n": 45,
+   "sum": 573328047,
+   "pages": 3,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 経理課取扱い分 7月",
+   "file": "z20230731.pdf"
+  },
+  {
+   "fy": 2023,
+   "dept": "経理課",
+   "month": 8,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20230831.pdf",
+   "n": 31,
+   "sum": 351195874,
+   "pages": 2,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 経理課取扱い分 8月",
+   "file": "z20230831.pdf"
+  },
+  {
+   "fy": 2023,
+   "dept": "経理課",
+   "month": 9,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20230930.pdf",
+   "n": 39,
+   "sum": 800015618,
+   "pages": 3,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 経理課取扱い分 9月",
+   "file": "z20230930.pdf"
+  },
+  {
+   "fy": 2023,
+   "dept": "経理課",
+   "month": 10,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20231031.pdf",
+   "n": 35,
+   "sum": 2787693468,
+   "pages": 3,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 経理課取扱い分 10月",
+   "file": "z20231031.pdf"
+  },
+  {
+   "fy": 2023,
+   "dept": "経理課",
+   "month": 11,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20231130.pdf",
+   "n": 22,
+   "sum": 114226805,
+   "pages": 2,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 経理課取扱い分 11月",
+   "file": "z20231130.pdf"
+  },
+  {
+   "fy": 2023,
+   "dept": "経理課",
+   "month": 12,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20231231.pdf",
+   "n": 33,
+   "sum": 493008187,
+   "pages": 2,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 経理課取扱い分 12月",
+   "file": "z20231231.pdf"
+  },
+  {
+   "fy": 2023,
+   "dept": "経理課",
+   "month": 1,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20240131.pdf",
+   "n": 21,
+   "sum": 184755362,
+   "pages": 2,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 経理課取扱い分 1月",
+   "file": "z20240131.pdf"
+  },
+  {
+   "fy": 2023,
+   "dept": "経理課",
+   "month": 2,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20240229.pdf",
+   "n": 11,
+   "sum": 3186950296,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 経理課取扱い分 2月",
+   "file": "z20240229.pdf"
+  },
+  {
+   "fy": 2023,
+   "dept": "経理課",
+   "month": 3,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20240331_1.pdf",
+   "n": 24,
+   "sum": 1120225853,
+   "pages": 2,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和5年度 経理課取扱い分 3月",
+   "file": "z20240331_1.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "教育総務課",
+   "month": 4,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202404.pdf",
+   "n": 75,
+   "sum": 482416419,
+   "pages": 5,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 教育総務課取扱い分 4月",
+   "file": "z3202404.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "教育総務課",
+   "month": 5,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202405.pdf",
+   "n": 19,
+   "sum": 73058810,
+   "pages": 2,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 教育総務課取扱い分 5月",
+   "file": "z3202405.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "教育総務課",
+   "month": 6,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202406_.pdf",
+   "n": 11,
+   "sum": 39738502,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 教育総務課取扱い分 6月",
+   "file": "z3202406_.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "教育総務課",
+   "month": 7,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202407_.pdf",
+   "n": 15,
+   "sum": 59988564,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 教育総務課取扱い分 7月",
+   "file": "z3202407_.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "教育総務課",
+   "month": 8,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202408.pdf",
+   "n": 4,
+   "sum": 24775000,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 教育総務課取扱い分 8月",
+   "file": "z3202408.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "教育総務課",
+   "month": 9,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202409.pdf",
+   "n": 9,
+   "sum": 36513015,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 教育総務課取扱い分 9月",
+   "file": "z3202409.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "教育総務課",
+   "month": 10,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202410.pdf",
+   "n": 3,
+   "sum": 16248705,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 教育総務課取扱い分 10月",
+   "file": "z3202410.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "教育総務課",
+   "month": 11,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202411.pdf",
+   "n": 6,
+   "sum": 24139450,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 教育総務課取扱い分 11月",
+   "file": "z3202411.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "教育総務課",
+   "month": 12,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202412.pdf",
+   "n": 6,
+   "sum": 9106130,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 教育総務課取扱い分 12月",
+   "file": "z3202412.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "教育総務課",
+   "month": 1,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202501.pdf",
+   "n": 12,
+   "sum": 42538214,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 教育総務課取扱い分 1月",
+   "file": "z3202501.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "教育総務課",
+   "month": 2,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202502.pdf",
+   "n": 9,
+   "sum": 17160337,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 教育総務課取扱い分 2月",
+   "file": "z3202502.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "教育総務課",
+   "month": 3,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202503.pdf",
+   "n": 4,
+   "sum": 6683006,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 教育総務課取扱い分 3月",
+   "file": "z3202503.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "経理課",
+   "month": 4,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20240430_070903.pdf",
+   "n": 1008,
+   "sum": 39138443674,
+   "pages": 60,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 経理課取扱い分 4月",
+   "file": "z20240430_070903.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "経理課",
+   "month": 5,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20240531.pdf",
+   "n": 97,
+   "sum": 834630127,
+   "pages": 6,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 経理課取扱い分 5月",
+   "file": "z20240531.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "経理課",
+   "month": 6,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20240630.pdf",
+   "n": 86,
+   "sum": 1299850471,
+   "pages": 6,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 経理課取扱い分 6月",
+   "file": "z20240630.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "経理課",
+   "month": 7,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20240731.pdf",
+   "n": 47,
+   "sum": 565653944,
+   "pages": 3,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 経理課取扱い分 7月",
+   "file": "z20240731.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "経理課",
+   "month": 8,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20240831.pdf",
+   "n": 34,
+   "sum": 313416892,
+   "pages": 2,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 経理課取扱い分 8月",
+   "file": "z20240831.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "経理課",
+   "month": 9,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20240930.pdf",
+   "n": 53,
+   "sum": 4031905700,
+   "pages": 4,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 経理課取扱い分 9月",
+   "file": "z20240930.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "経理課",
+   "month": 10,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20241031.pdf",
+   "n": 66,
+   "sum": 575573615,
+   "pages": 4,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 経理課取扱い分 10月",
+   "file": "z20241031.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "経理課",
+   "month": 11,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20241130.pdf",
+   "n": 36,
+   "sum": 365309956,
+   "pages": 3,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 経理課取扱い分 11月",
+   "file": "z20241130.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "経理課",
+   "month": 12,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20241231.pdf",
+   "n": 20,
+   "sum": 91523610,
+   "pages": 2,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 経理課取扱い分 12月",
+   "file": "z20241231.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "経理課",
+   "month": 1,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20250131.pdf",
+   "n": 21,
+   "sum": 573457817,
+   "pages": 2,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 経理課取扱い分 1月",
+   "file": "z20250131.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "経理課",
+   "month": 2,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20250228.pdf",
+   "n": 14,
+   "sum": 342681081,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 経理課取扱い分 2月",
+   "file": "z20250228.pdf"
+  },
+  {
+   "fy": 2024,
+   "dept": "経理課",
+   "month": 3,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20250331.pdf",
+   "n": 17,
+   "sum": 1071129790,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和6年度 経理課取扱い分 3月",
+   "file": "z20250331.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "教育総務課",
+   "month": 4,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202504.pdf",
+   "n": 138,
+   "sum": 573775488,
+   "pages": 9,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 教育総務課取扱い分 4月",
+   "file": "z3202504.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "教育総務課",
+   "month": 5,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202505.pdf",
+   "n": 12,
+   "sum": 56277720,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 教育総務課取扱い分 5月",
+   "file": "z3202505.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "教育総務課",
+   "month": 6,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202506.pdf",
+   "n": 15,
+   "sum": 100068100,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 教育総務課取扱い分 6月",
+   "file": "z3202506.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "教育総務課",
+   "month": 7,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202507.pdf",
+   "n": 17,
+   "sum": 49503840,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 教育総務課取扱い分 7月",
+   "file": "z3202507.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "教育総務課",
+   "month": 8,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202508.pdf",
+   "n": 8,
+   "sum": 11436480,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 教育総務課取扱い分 8月",
+   "file": "z3202508.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "教育総務課",
+   "month": 9,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202509.pdf",
+   "n": 6,
+   "sum": 45167318,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 教育総務課取扱い分 9月",
+   "file": "z3202509.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "教育総務課",
+   "month": 10,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202510.pdf",
+   "n": 6,
+   "sum": 25969305,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 教育総務課取扱い分 10月",
+   "file": "z3202510.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "教育総務課",
+   "month": 11,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202511.pdf",
+   "n": 3,
+   "sum": 5990600,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 教育総務課取扱い分 11月",
+   "file": "z3202511.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "教育総務課",
+   "month": 12,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202512.pdf",
+   "n": 5,
+   "sum": 38108440,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 教育総務課取扱い分 12月",
+   "file": "z3202512.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "教育総務課",
+   "month": 1,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202601.pdf",
+   "n": 6,
+   "sum": 19933113,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 教育総務課取扱い分 1月",
+   "file": "z3202601.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "教育総務課",
+   "month": 2,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202602.pdf",
+   "n": 8,
+   "sum": 12855815,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 教育総務課取扱い分 2月",
+   "file": "z3202602.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "教育総務課",
+   "month": 3,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202603.pdf",
+   "n": 5,
+   "sum": 32332960,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 教育総務課取扱い分 3月",
+   "file": "z3202603.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "経理課",
+   "month": 4,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20250430_0424.pdf",
+   "n": 1074,
+   "sum": 41941406218,
+   "pages": 64,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 経理課取扱い分 4月",
+   "file": "z20250430_0424.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "経理課",
+   "month": 5,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20250531_0424.pdf",
+   "n": 76,
+   "sum": 774696678,
+   "pages": 5,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 経理課取扱い分 5月",
+   "file": "z20250531_0424.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "経理課",
+   "month": 6,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20250630_0424.pdf",
+   "n": 81,
+   "sum": 2514081949,
+   "pages": 5,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 経理課取扱い分 6月",
+   "file": "z20250630_0424.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "経理課",
+   "month": 7,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20250731_0424.pdf",
+   "n": 58,
+   "sum": 809688750,
+   "pages": 4,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 経理課取扱い分 7月",
+   "file": "z20250731_0424.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "経理課",
+   "month": 8,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20250831_0424.pdf",
+   "n": 32,
+   "sum": 402861392,
+   "pages": 2,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 経理課取扱い分 8月",
+   "file": "z20250831_0424.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "経理課",
+   "month": 9,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20250930_0424.pdf",
+   "n": 43,
+   "sum": 1572996255,
+   "pages": 3,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 経理課取扱い分 9月",
+   "file": "z20250930_0424.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "経理課",
+   "month": 10,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20251030_0424.pdf",
+   "n": 49,
+   "sum": 1563201245,
+   "pages": 3,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 経理課取扱い分 10月",
+   "file": "z20251030_0424.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "経理課",
+   "month": 11,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20251130.pdf",
+   "n": 24,
+   "sum": 97596866,
+   "pages": 2,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 経理課取扱い分 11月",
+   "file": "z20251130.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "経理課",
+   "month": 12,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20251230_0424.pdf",
+   "n": 40,
+   "sum": 542211046,
+   "pages": 3,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 経理課取扱い分 12月",
+   "file": "z20251230_0424.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "経理課",
+   "month": 1,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20260131.pdf",
+   "n": 50,
+   "sum": 351178556,
+   "pages": 3,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 経理課取扱い分 1月",
+   "file": "z20260131.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "経理課",
+   "month": 2,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20260228.pdf",
+   "n": 17,
+   "sum": 343214448,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 経理課取扱い分 2月",
+   "file": "z20260228.pdf"
+  },
+  {
+   "fy": 2025,
+   "dept": "経理課",
+   "month": 3,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20260331_0528.pdf",
+   "n": 13,
+   "sum": 1060232678,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和7年度 経理課取扱い分 3月",
+   "file": "z20260331_0528.pdf"
+  },
+  {
+   "fy": 2026,
+   "dept": "教育総務課",
+   "month": 4,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202604.pdf",
+   "n": 74,
+   "sum": 419188267,
+   "pages": 5,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和8年度 教育総務課取扱い分 4月",
+   "file": "z3202604.pdf"
+  },
+  {
+   "fy": 2026,
+   "dept": "教育総務課",
+   "month": 5,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202605.pdf",
+   "n": 9,
+   "sum": 51926231,
+   "pages": 1,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和8年度 教育総務課取扱い分 5月",
+   "file": "z3202605.pdf"
+  },
+  {
+   "fy": 2026,
+   "dept": "経理課",
+   "month": 4,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20260430_0819.pdf",
+   "n": 962,
+   "sum": 46596407695,
+   "pages": 57,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和8年度 経理課取扱い分 4月",
+   "file": "z20260430_0819.pdf"
+  },
+  {
+   "fy": 2026,
+   "dept": "経理課",
+   "month": 5,
+   "url": "https://www.city.setagaya.lg.jp/documents/8002/z20260531_0731.pdf",
+   "n": 57,
+   "sum": 981556543,
+   "pages": 4,
+   "kind": "z",
+   "name": "随意契約締結状況（物品購入・委託等） 令和8年度 経理課取扱い分 5月",
+   "file": "z20260531_0731.pdf"
+  },
+  {
+   "kind": "k",
+   "name": "随意契約締結状況（工事請負契約） 令和8年度 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8001/kouji_zuikei_kutyou08.pdf",
+   "pages": 2,
+   "n": 17,
+   "sum": 923533413,
+   "fy": 2026,
+   "dept": "経理課",
+   "month": null,
+   "file": "kouji_zuikei_kutyou08.pdf"
+  },
+  {
+   "kind": "k",
+   "name": "随意契約締結状況（工事請負契約） 令和8年度 教育総務課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8001/kouji_zuikei_kyouiku08.pdf",
+   "pages": 1,
+   "n": 2,
+   "sum": 26944500,
+   "fy": 2026,
+   "dept": "教育総務課",
+   "month": null,
+   "file": "kouji_zuikei_kyouiku08.pdf"
+  },
+  {
+   "kind": "k",
+   "name": "随意契約締結状況（工事請負契約） 令和7年度 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8001/kouji_zuikei_kutyou07.pdf",
+   "pages": 5,
+   "n": 46,
+   "sum": 2265901000,
+   "fy": 2025,
+   "dept": "経理課",
+   "month": null,
+   "file": "kouji_zuikei_kutyou07.pdf"
+  },
+  {
+   "kind": "k",
+   "name": "随意契約締結状況（工事請負契約） 令和7年度 教育総務課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8001/kouji_zuikei_kyouiku0331.pdf",
+   "pages": 3,
+   "n": 11,
+   "sum": 77044000,
+   "fy": 2025,
+   "dept": "教育総務課",
+   "month": null,
+   "file": "kouji_zuikei_kyouiku0331.pdf"
+  },
+  {
+   "kind": "k",
+   "name": "随意契約締結状況（工事請負契約） 令和6年度 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8001/kouji_zuikei_kutyou06.pdf",
+   "pages": 4,
+   "n": 31,
+   "sum": 1023936880,
+   "fy": 2024,
+   "dept": "経理課",
+   "month": null,
+   "file": "kouji_zuikei_kutyou06.pdf"
+  },
+  {
+   "kind": "k",
+   "name": "随意契約締結状況（工事請負契約） 令和6年度 教育総務課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8001/kouji_zuikei_kyouiku06.pdf",
+   "pages": 1,
+   "n": 6,
+   "sum": 48584360,
+   "fy": 2024,
+   "dept": "教育総務課",
+   "month": null,
+   "file": "kouji_zuikei_kyouiku06.pdf"
+  },
+  {
+   "kind": "k",
+   "name": "随意契約締結状況（工事請負契約） 令和5年度 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8001/kouji_zuikei_kutyou05_1.pdf",
+   "pages": 3,
+   "n": 30,
+   "sum": 1190337782,
+   "fy": 2023,
+   "dept": "経理課",
+   "month": null,
+   "file": "kouji_zuikei_kutyou05_1.pdf"
+  },
+  {
+   "kind": "k",
+   "name": "随意契約締結状況（工事請負契約） 令和5年度 教育総務課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8001/kouji_zuikei_kyouiku05_1.pdf",
+   "pages": 2,
+   "n": 12,
+   "sum": 110189079,
+   "fy": 2023,
+   "dept": "教育総務課",
+   "month": null,
+   "file": "kouji_zuikei_kyouiku05_1.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和8年2月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120260224.pdf",
+   "pages": 28,
+   "n": 27,
+   "sum": 0,
+   "fy": null,
+   "dept": "経理課",
+   "month": 2,
+   "file": "m1120260224.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和8年3月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120260306-2.pdf",
+   "pages": 37,
+   "n": 36,
+   "sum": 0,
+   "fy": null,
+   "dept": "経理課",
+   "month": 3,
+   "file": "m1120260306-2.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和8年4月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120260414.pdf",
+   "pages": 3,
+   "n": 3,
+   "sum": 0,
+   "fy": null,
+   "dept": "経理課",
+   "month": 4,
+   "file": "m1120260414.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和8年9月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120260911.pdf",
+   "pages": 5,
+   "n": 5,
+   "sum": 0,
+   "fy": null,
+   "dept": "経理課",
+   "month": 9,
+   "file": "m1120260911.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和7年2月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120250228.pdf",
+   "pages": 29,
+   "n": 28,
+   "sum": 0,
+   "fy": null,
+   "dept": "経理課",
+   "month": 2,
+   "file": "m1120250228.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和7年3月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120250331.pdf",
+   "pages": 37,
+   "n": 37,
+   "sum": 1278706600,
+   "fy": null,
+   "dept": "経理課",
+   "month": 3,
+   "file": "m1120250331.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和7年4月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120250430.pdf",
+   "pages": 3,
+   "n": 3,
+   "sum": 0,
+   "fy": null,
+   "dept": "経理課",
+   "month": 4,
+   "file": "m1120250430.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和7年6月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120250610.pdf",
+   "pages": 1,
+   "n": 0,
+   "sum": 0,
+   "fy": null,
+   "dept": "経理課",
+   "month": 6,
+   "file": "m1120250610.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和7年9月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120250902.pdf",
+   "pages": 5,
+   "n": 5,
+   "sum": 0,
+   "fy": null,
+   "dept": "経理課",
+   "month": 9,
+   "file": "m1120250902.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和7年10月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120251017.pdf",
+   "pages": 1,
+   "n": 1,
+   "sum": 0,
+   "fy": null,
+   "dept": "経理課",
+   "month": 10,
+   "file": "m1120251017.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和7年11月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120251118.pdf",
+   "pages": 10,
+   "n": 10,
+   "sum": 33990587,
+   "fy": null,
+   "dept": "経理課",
+   "month": 11,
+   "file": "m1120251118.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和7年12月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120251216.pdf",
+   "pages": 2,
+   "n": 2,
+   "sum": 1304600,
+   "fy": null,
+   "dept": "経理課",
+   "month": 12,
+   "file": "m1120251216.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和6年1月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120240109.pdf",
+   "pages": 4,
+   "n": 4,
+   "sum": 2237400,
+   "fy": null,
+   "dept": "経理課",
+   "month": 1,
+   "file": "m1120240109.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和6年2月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120240229.pdf",
+   "pages": 37,
+   "n": 37,
+   "sum": 0,
+   "fy": null,
+   "dept": "経理課",
+   "month": 2,
+   "file": "m1120240229.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和6年3月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120240304.pdf",
+   "pages": 28,
+   "n": 28,
+   "sum": 0,
+   "fy": null,
+   "dept": "経理課",
+   "month": 3,
+   "file": "m1120240304.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和6年4月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120240415_1.pdf",
+   "pages": 1,
+   "n": 1,
+   "sum": 0,
+   "fy": null,
+   "dept": "経理課",
+   "month": 4,
+   "file": "m1120240415_1.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和6年7月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120240702_1.pdf",
+   "pages": 2,
+   "n": 2,
+   "sum": 0,
+   "fy": null,
+   "dept": "経理課",
+   "month": 7,
+   "file": "m1120240702_1.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和6年9月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/nyuusatukeikatyoushyo.pdf",
+   "pages": 5,
+   "n": 5,
+   "sum": 0,
+   "fy": null,
+   "dept": "経理課",
+   "month": 9,
+   "file": "nyuusatukeikatyoushyo.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和6年11月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120241126.pdf",
+   "pages": 8,
+   "n": 8,
+   "sum": 23793949,
+   "fy": null,
+   "dept": "経理課",
+   "month": 11,
+   "file": "m1120241126.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和6年12月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120241210.pdf",
+   "pages": 2,
+   "n": 2,
+   "sum": 6254600,
+   "fy": null,
+   "dept": "経理課",
+   "month": 12,
+   "file": "m1120241210.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和5年4月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120230404.pdf",
+   "pages": 2,
+   "n": 2,
+   "sum": 0,
+   "fy": null,
+   "dept": "経理課",
+   "month": 4,
+   "file": "m1120230404.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和5年7月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120230719.pdf",
+   "pages": 1,
+   "n": 0,
+   "sum": 0,
+   "fy": null,
+   "dept": "経理課",
+   "month": 7,
+   "file": "m1120230719.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和5年9月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120230905.pdf",
+   "pages": 5,
+   "n": 5,
+   "sum": 0,
+   "fy": null,
+   "dept": "経理課",
+   "month": 9,
+   "file": "m1120230905.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和5年10月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120231018.pdf",
+   "pages": 4,
+   "n": 4,
+   "sum": 15444275,
+   "fy": null,
+   "dept": "経理課",
+   "month": 10,
+   "file": "m1120231018.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和5年11月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120231114.pdf",
+   "pages": 14,
+   "n": 14,
+   "sum": 39102767,
+   "fy": null,
+   "dept": "経理課",
+   "month": 11,
+   "file": "m1120231114.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和5年12月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120231212.pdf",
+   "pages": 6,
+   "n": 6,
+   "sum": 2052138,
+   "fy": null,
+   "dept": "経理課",
+   "month": 12,
+   "file": "m1120231212.pdf"
+  },
+  {
+   "kind": "n",
+   "name": "工事請負契約締結状況（令和7年4月・令和7年5月分）",
+   "url": "https://www.city.setagaya.lg.jp/documents/8006/kouzizisseki0405.pdf",
+   "pages": 7,
+   "n": 57,
+   "sum": 4254128604,
+   "fy": null,
+   "dept": "経理課",
+   "month": null,
+   "file": "kouzizisseki0405.pdf"
+  },
+  {
+   "kind": "n",
+   "name": "工事請負契約締結状況（令和7年6月・令和7年7月分）",
+   "url": "https://www.city.setagaya.lg.jp/documents/8006/kouzizisseki0607.pdf",
+   "pages": 5,
+   "n": 40,
+   "sum": 3222976350,
+   "fy": null,
+   "dept": "経理課",
+   "month": null,
+   "file": "kouzizisseki0607.pdf"
+  },
+  {
+   "kind": "n",
+   "name": "工事請負契約締結状況（令和7年8月・令和7年9月分）",
+   "url": "https://www.city.setagaya.lg.jp/documents/8006/kouzizisseki0809.pdf",
+   "pages": 3,
+   "n": 21,
+   "sum": 1310989130,
+   "fy": null,
+   "dept": "経理課",
+   "month": null,
+   "file": "kouzizisseki0809.pdf"
+  },
+  {
+   "kind": "n",
+   "name": "工事請負契約締結状況（令和7年10月・令和7年11月分）",
+   "url": "https://www.city.setagaya.lg.jp/documents/8006/kouzizisseki1011.pdf",
+   "pages": 4,
+   "n": 25,
+   "sum": 1709527504,
+   "fy": null,
+   "dept": "経理課",
+   "month": null,
+   "file": "kouzizisseki1011.pdf"
+  },
+  {
+   "kind": "n",
+   "name": "工事請負契約締結状況（令和7年12月・令和8年1月分）",
+   "url": "https://www.city.setagaya.lg.jp/documents/8006/kouzizisseki1201.pdf",
+   "pages": 2,
+   "n": 6,
+   "sum": 535159900,
+   "fy": null,
+   "dept": "経理課",
+   "month": null,
+   "file": "kouzizisseki1201.pdf"
+  },
+  {
+   "kind": "n",
+   "name": "工事請負契約締結状況（令和8年2月・令和8年3月分）",
+   "url": "https://www.city.setagaya.lg.jp/documents/8006/kouzizisseki0201.pdf",
+   "pages": 2,
+   "n": 11,
+   "sum": 542450700,
+   "fy": null,
+   "dept": "経理課",
+   "month": null,
+   "file": "kouzizisseki0201.pdf"
+  },
+  {
+   "kind": "n",
+   "name": "工事請負契約締結状況（令和8年4月～令和8年6月分）",
+   "url": "https://www.city.setagaya.lg.jp/documents/8006/kouzizisseki0401.pdf",
+   "pages": 9,
+   "n": 75,
+   "sum": 4778882317,
+   "fy": null,
+   "dept": "経理課",
+   "month": null,
+   "file": "kouzizisseki0401.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和5年1月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120230110.pdf",
+   "pages": 2,
+   "n": 0,
+   "sum": 0,
+   "fy": null,
+   "dept": "経理課",
+   "month": 1,
+   "file": "m1120230110.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和5年2月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120230220.pdf",
+   "pages": 47,
+   "n": 46,
+   "sum": 0,
+   "fy": null,
+   "dept": "経理課",
+   "month": 2,
+   "file": "m1120230220.pdf"
+  },
+  {
+   "kind": "m",
+   "name": "見積合せ結果 令和5年3月 経理課取扱い分",
+   "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120230327.pdf",
+   "pages": 18,
+   "n": 16,
+   "sum": 0,
+   "fy": null,
+   "dept": "経理課",
+   "month": 3,
+   "file": "m1120230327.pdf"
+  }
+ ],
+ "merged": [
+  {
+   "from": "MJC",
+   "to": "株式会社MJC"
+  },
+  {
+   "from": "アクア・バースハウス",
+   "to": "一般社団法人アクア・バースハウス"
+  },
+  {
+   "from": "ダッツプランニング",
+   "to": "ダッツプランニング合同会社"
+  },
+  {
+   "from": "三和シヤッター工業",
+   "to": "三和シヤッター工業株式会社"
+  }
+ ],
+ "series": 1381,
+ "count": 6834,
+ "sum": 223248127260,
+ "kinds": [
+  {
+   "id": "z",
+   "name": "随意契約締結状況（物品購入・委託等）",
+   "short": "随意契約（物品・委託）",
+   "url": "https://www.city.setagaya.lg.jp/02234/8002.html",
+   "what": "入札や見積合せによらずに、区が相手をえらんで結んだ、物品の購入や委託などの契約。月ごとの一覧。",
+   "n": 6107,
+   "sum": 199824654825,
+   "noAmount": 0,
+   "from": "2023-04-01",
+   "to": "2026-05-29",
+   "byYear": {
+    "2023": {
+     "n": 1547,
+     "to": "2024-03-29"
+    },
+    "2024": {
+     "n": 1672,
+     "to": "2025-03-27"
+    },
+    "2025": {
+     "n": 1786,
+     "to": "2026-03-25"
+    },
+    "2026": {
+     "n": 1102,
+     "to": "2026-05-29"
+    }
+   },
+   "manual": 3
+  },
+  {
+   "id": "k",
+   "name": "随意契約締結状況（工事請負契約）",
+   "short": "随意契約（工事）",
+   "url": "https://www.city.setagaya.lg.jp/02234/8001.html",
+   "what": "区が相手をえらんで結んだ工事の契約（130万円をこえるもの）。年度ごとの一覧で、随意契約にした理由が書かれている。",
+   "n": 155,
+   "sum": 5666471014,
+   "noAmount": 6,
+   "from": "2023-04-01",
+   "to": "2026-07-13",
+   "byYear": {
+    "2023": {
+     "n": 42,
+     "to": "2024-03-21"
+    },
+    "2024": {
+     "n": 37,
+     "to": "2025-03-14"
+    },
+    "2025": {
+     "n": 57,
+     "to": "2026-03-24"
+    },
+    "2026": {
+     "n": 19,
+     "to": "2026-07-13"
+    }
+   },
+   "manual": 0
+  },
+  {
+   "id": "m",
+   "name": "見積合せ結果",
+   "short": "見積合せ",
+   "url": "https://www.city.setagaya.lg.jp/02234/8000.html",
+   "what": "何社かに見積を出してもらい、くらべて相手を決めた契約。1件ごとの「見積経過調書」に、各社の見積金額がのっている。",
+   "n": 337,
+   "sum": 1402886916,
+   "noAmount": 305,
+   "from": "2023-04-01",
+   "to": "2026-10-01",
+   "byYear": {
+    "2023": {
+     "n": 83,
+     "to": "2024-01-10"
+    },
+    "2024": {
+     "n": 91,
+     "to": "2024-12-11"
+    },
+    "2025": {
+     "n": 86,
+     "to": "2025-12-17"
+    },
+    "2026": {
+     "n": 77,
+     "to": "2026-10-01"
+    }
+   },
+   "manual": 94
+  },
+  {
+   "id": "n",
+   "name": "工事請負契約締結状況",
+   "short": "工事（3,000万円〜1億8,000万円）",
+   "url": "https://www.city.setagaya.lg.jp/02234/8006.html",
+   "what": "予定価格が3,000万円以上1億8,000万円未満の工事の契約。入札で決めたものが中心で、予定価格と落札率がのっている。",
+   "n": 235,
+   "sum": 16354114505,
+   "noAmount": 0,
+   "from": "2025-04-02",
+   "to": "2026-06-30",
+   "byYear": {
+    "2023": {
+     "n": 0,
+     "to": null
+    },
+    "2024": {
+     "n": 0,
+     "to": null
+    },
+    "2025": {
+     "n": 160,
+     "to": "2026-03-24"
+    },
+    "2026": {
+     "n": 75,
+     "to": "2026-06-30"
+    }
+   },
+   "manual": 78
+  }
+ ],
+ "extraInfo": {
+  "fucho": 8,
+  "before": 0,
+  "dup": 24,
+  "csv": {
+   "rows": 124,
+   "same": 121,
+   "diff": 2,
+   "added": 1,
+   "fixed": 1
+  },
+  "floorsK": {
+   "2023": 1300000,
+   "2024": 1300000,
+   "2025": 1300000,
+   "2026": 2000000
+  },
+  "tax": [
+   32,
+   29
+  ]
+ },
+ "places": [
+  {
+   "id": "school",
+   "name": "小学校・中学校",
+   "words": [
+    "小学校",
+    "中学校",
+    "小中学校",
+    "学校"
+   ]
+  },
+  {
+   "id": "hoiku",
+   "name": "保育園・幼稚園",
+   "words": [
+    "保育園",
+    "幼稚園",
+    "こども園",
+    "保育室"
+   ]
+  },
+  {
+   "id": "jido",
+   "name": "児童館・学童・子どもの居場所",
+   "words": [
+    "児童館",
+    "学童",
+    "BOP",
+    "プレーパーク",
+    "青少年交流センター",
+    "子育てステーション",
+    "おでかけひろば",
+    "児童相談所"
+   ]
+  },
+  {
+   "id": "tosho",
+   "name": "図書館",
+   "words": [
+    "図書館",
+    "図書室"
+   ]
+  },
+  {
+   "id": "koen",
+   "name": "公園・緑道・広場",
+   "words": [
+    "公園",
+    "緑道",
+    "緑地",
+    "広場",
+    "農業公園"
+   ]
+  },
+  {
+   "id": "doro",
+   "name": "道路・橋・川",
+   "words": [
+    "道路",
+    "街路",
+    "歩道",
+    "路面",
+    "号線",
+    "橋",
+    "河川",
+    "水路",
+    "無電柱",
+    "電線"
+   ]
+  },
+  {
+   "id": "chosha",
+   "name": "区役所・総合支所・出張所",
+   "words": [
+    "庁舎",
+    "総合支所",
+    "出張所",
+    "まちづくりセンター",
+    "区役所"
+   ]
+  },
+  {
+   "id": "kumin",
+   "name": "区民センター・集会所・ホール",
+   "words": [
+    "区民センター",
+    "区民会館",
+    "地区会館",
+    "集会所",
+    "ホール",
+    "文化生活情報センター"
+   ]
+  },
+  {
+   "id": "fukushi",
+   "name": "高齢者・障害者の施設",
+   "words": [
+    "高齢者",
+    "障害者",
+    "福祉作業",
+    "福祉園",
+    "デイ・ホーム",
+    "あんしんすこやかセンター",
+    "ふれあいの家",
+    "老人"
+   ]
+  },
+  {
+   "id": "sports",
+   "name": "体育館・プール・運動場",
+   "words": [
+    "体育館",
+    "プール",
+    "運動場",
+    "グラウンド",
+    "野球場",
+    "テニスコート",
+    "スポーツ"
+   ]
+  },
+  {
+   "id": "bunka",
+   "name": "美術館・文化財",
+   "words": [
+    "美術館",
+    "文学館",
+    "民家園",
+    "文化財",
+    "郷土資料館",
+    "プラネタリウム",
+    "劇場"
+   ]
+  },
+  {
+   "id": "jutaku",
+   "name": "区営住宅",
+   "words": [
+    "区営",
+    "区立住宅",
+    "アパート",
+    "高齢者住宅"
+   ]
+  }
+ ],
+ "placeNote": "分野とは別に、生活のなかの場所・対象で横断してさがすための札。件名・工事箇所（履行場所）・概要に words のどれかが入っていれば付ける。1つの契約に、いくつ付いてもよい。skip の言葉が入っているときは、その言葉の部分を無視する。",
+ "facilities": [
+  [
+   "砧総合支所",
+   29
+  ],
+  [
+   "烏山中学校",
+   28
+  ],
+  [
+   "次大夫堀公園",
+   22
+  ],
+  [
+   "烏山総合支所",
+   17
+  ],
+  [
+   "瀬田小学校",
+   16
+  ],
+  [
+   "若林小学校",
+   15
+  ],
+  [
+   "梅丘中学校",
+   14
+  ],
+  [
+   "松原小学校",
+   14
+  ],
+  [
+   "桜小学校",
+   14
+  ],
+  [
+   "奥沢中学校",
+   14
+  ],
+  [
+   "玉川野毛町公園",
+   14
+  ],
+  [
+   "太子堂小学校",
+   13
+  ],
+  [
+   "三宿小学校",
+   13
+  ],
+  [
+   "池之上小学校",
+   13
+  ],
+  [
+   "世田谷公園",
+   12
+  ],
+  [
+   "岡本公園",
+   11
+  ],
+  [
+   "中央図書館",
+   11
+  ],
+  [
+   "玉川中学校",
+   11
+  ],
+  [
+   "中町小学校",
+   11
+  ],
+  [
+   "八幡小学校",
+   11
+  ],
+  [
+   "池尻小学校",
+   11
+  ],
+  [
+   "二子玉川公園",
+   11
+  ],
+  [
+   "世田谷小学校",
+   11
+  ],
+  [
+   "東玉川小学校",
+   11
+  ],
+  [
+   "桜丘小学校",
+   10
+  ],
+  [
+   "中里小学校",
+   10
+  ],
+  [
+   "三宿中学校",
+   10
+  ],
+  [
+   "羽根木公園",
+   10
+  ],
+  [
+   "鎌田区民センター",
+   10
+  ],
+  [
+   "奥沢区民センター",
+   10
+  ],
+  [
+   "等々力渓谷公園",
+   10
+  ],
+  [
+   "八幡中学校",
+   9
+  ],
+  [
+   "上北沢小学校",
+   9
+  ],
+  [
+   "粕谷区民センター",
+   9
+  ],
+  [
+   "瀬田農業公園",
+   9
+  ],
+  [
+   "松沢小学校",
+   9
+  ],
+  [
+   "桜町小学校",
+   9
+  ],
+  [
+   "塚戸小学校",
+   9
+  ],
+  [
+   "烏山小学校",
+   8
+  ],
+  [
+   "池尻まちづくりセンター",
+   8
+  ],
+  [
+   "下馬複合施設",
+   8
+  ],
+  [
+   "くぬぎ公園",
+   8
+  ],
+  [
+   "代沢地区会館",
+   8
+  ],
+  [
+   "世田谷区民会館",
+   8
+  ],
+  [
+   "京西小学校",
+   8
+  ],
+  [
+   "喜多見小学校",
+   8
+  ],
+  [
+   "尾山台小学校",
+   8
+  ],
+  [
+   "梅丘図書館",
+   7
+  ],
+  [
+   "砧小学校",
+   7
+  ],
+  [
+   "松沢中学校",
+   7
+  ],
+  [
+   "玉川総合支所",
+   7
+  ],
+  [
+   "烏山区民会館",
+   7
+  ],
+  [
+   "深沢区民センター",
+   7
+  ],
+  [
+   "祖師谷地区会館",
+   7
+  ],
+  [
+   "玉川台区民センター",
+   7
+  ],
+  [
+   "奥沢東地区会館",
+   7
+  ],
+  [
+   "玉川区民会館",
+   7
+  ],
+  [
+   "上祖師谷南保育園",
+   7
+  ],
+  [
+   "下馬保育園",
+   7
+  ],
+  [
+   "中里地区会館",
+   7
+  ],
+  [
+   "奥沢小学校",
+   7
+  ],
+  [
+   "北沢中学校",
+   7
+  ],
+  [
+   "経堂小学校",
+   7
+  ],
+  [
+   "希望丘小学校",
+   7
+  ],
+  [
+   "深沢小学校",
+   7
+  ],
+  [
+   "用賀中学校",
+   7
+  ],
+  [
+   "代沢小学校",
+   6
+  ],
+  [
+   "千歳小学校",
+   6
+  ],
+  [
+   "旭小学校",
+   6
+  ],
+  [
+   "駒沢小学校",
+   6
+  ],
+  [
+   "上北沢区民センター",
+   6
+  ],
+  [
+   "尾山台地区会館",
+   6
+  ],
+  [
+   "太子堂複合施設",
+   6
+  ],
+  [
+   "上祖師谷地区会館",
+   6
+  ],
+  [
+   "代田区民センター",
+   6
+  ],
+  [
+   "弦巻区民センター",
+   6
+  ],
+  [
+   "喜多見複合施設",
+   6
+  ],
+  [
+   "代田地区会館",
+   6
+  ],
+  [
+   "南桜丘保育園",
+   6
+  ],
+  [
+   "中町保育園",
+   6
+  ],
+  [
+   "祖師谷小学校",
+   6
+  ],
+  [
+   "給田小学校",
+   6
+  ],
+  [
+   "代田小学校",
+   6
+  ],
+  [
+   "上用賀公園",
+   6
+  ],
+  [
+   "瀬田地区会館",
+   6
+  ],
+  [
+   "緑丘中学校",
+   6
+  ],
+  [
+   "芦花中学校",
+   6
+  ],
+  [
+   "桜丘幼稚園",
+   5
+  ],
+  [
+   "砧南中学校",
+   5
+  ],
+  [
+   "経堂地区会館",
+   5
+  ],
+  [
+   "北沢地区会館",
+   5
+  ],
+  [
+   "深沢四丁目アパート",
+   5
+  ],
+  [
+   "祖師谷まちづくりセンター",
+   5
+  ],
+  [
+   "玉川三丁目アパート",
+   5
+  ],
+  [
+   "松沢まちづくりセンター",
+   5
+  ],
+  [
+   "守山地区会館",
+   5
+  ],
+  [
+   "小泉公園",
+   5
+  ],
+  [
+   "北烏山地区会館",
+   5
+  ],
+  [
+   "等々力地区会館",
+   5
+  ],
+  [
+   "桜丘区民センター",
+   5
+  ],
+  [
+   "世田谷清掃事務所",
+   5
+  ],
+  [
+   "東弦巻保育園",
+   5
+  ],
+  [
+   "三宿保育園",
+   5
+  ],
+  [
+   "野沢地区会館",
+   5
+  ],
+  [
+   "松原地区会館",
+   5
+  ],
+  [
+   "東玉川地区会館",
+   5
+  ],
+  [
+   "等々力中央保育園",
+   5
+  ],
+  [
+   "上北沢保育園",
+   5
+  ],
+  [
+   "桜木中学校",
+   5
+  ],
+  [
+   "大蔵運動公園",
+   5
+  ],
+  [
+   "弦巻中学校",
+   5
+  ],
+  [
+   "烏山区民センター",
+   5
+  ],
+  [
+   "船橋小学校",
+   5
+  ],
+  [
+   "松丘小学校",
+   5
+  ],
+  [
+   "太子堂中学校",
+   5
+  ],
+  [
+   "尾山台中学校",
+   5
+  ],
+  [
+   "千歳中学校",
+   5
+  ],
+  [
+   "瀬田中学校",
+   4
+  ],
+  [
+   "池尻地区会館",
+   4
+  ],
+  [
+   "九品仏複合施設",
+   4
+  ],
+  [
+   "希望丘区民集会所",
+   4
+  ],
+  [
+   "希望丘複合施設",
+   4
+  ],
+  [
+   "赤堤一丁目アパート",
+   4
+  ],
+  [
+   "駒沢地区会館",
+   4
+  ],
+  [
+   "中町四丁目アパート",
+   4
+  ],
+  [
+   "太子堂区民センター",
+   4
+  ],
+  [
+   "新代田まちづくりセンター",
+   4
+  ],
+  [
+   "梅丘複合施設",
+   4
+  ],
+  [
+   "宮坂区民センター",
+   4
+  ],
+  [
+   "桜丘五丁目第二アパート",
+   4
+  ],
+  [
+   "上馬四丁目アパート",
+   4
+  ],
+  [
+   "豪徳寺アパート",
+   4
+  ],
+  [
+   "野川緑道",
+   4
+  ],
+  [
+   "砧図書館",
+   4
+  ],
+  [
+   "喜多見農業公園",
+   4
+  ],
+  [
+   "駒繋公園",
+   4
+  ],
+  [
+   "廻沢南公園",
+   4
+  ],
+  [
+   "玉川台二丁目公園",
+   4
+  ],
+  [
+   "北烏山七丁目公園",
+   4
+  ],
+  [
+   "烏山公園",
+   4
+  ],
+  [
+   "東山公園",
+   4
+  ],
+  [
+   "烏山川緑道",
+   4
+  ],
+  [
+   "谷川公園",
+   4
+  ],
+  [
+   "駒沢一丁目西公園",
+   4
+  ],
+  [
+   "向天神橋公園",
+   4
+  ],
+  [
+   "上野毛地区会館",
+   4
+  ],
+  [
+   "上野毛まちづくりセンター",
+   4
+  ],
+  [
+   "上北沢地区会館",
+   4
+  ],
+  [
+   "上馬複合施設",
+   4
+  ],
+  [
+   "給田地区会館",
+   4
+  ],
+  [
+   "松原公園",
+   4
+  ],
+  [
+   "北沢川緑道",
+   4
+  ],
+  [
+   "二子玉川複合施設",
+   4
+  ],
+  [
+   "玉川清掃事務所",
+   4
+  ],
+  [
+   "赤松公園",
+   4
+  ],
+  [
+   "松原北保育園",
+   4
+  ],
+  [
+   "わかくさ保育園",
+   4
+  ],
+  [
+   "西之谷保育園",
+   4
+  ],
+  [
+   "奥沢保育園",
+   4
+  ],
+  [
+   "上用賀保育園",
+   4
+  ],
+  [
+   "希望丘保育園",
+   4
+  ],
+  [
+   "弁天公園",
+   4
+  ],
+  [
+   "富士見公園",
+   4
+  ],
+  [
+   "南大蔵保育園",
+   4
+  ],
+  [
+   "喜多見中学校",
+   4
+  ],
+  [
+   "多聞幼稚園",
+   4
+  ],
+  [
+   "北沢区民会館",
+   4
+  ],
+  [
+   "大蔵第二運動公園",
+   4
+  ],
+  [
+   "世田谷総合支所",
+   4
+  ],
+  [
+   "山野小学校",
+   4
+  ],
+  [
+   "弦巻小学校",
+   4
+  ],
+  [
+   "八幡山小学校",
+   4
+  ],
+  [
+   "中丸小学校",
+   4
+  ],
+  [
+   "山崎小学校",
+   4
+  ],
+  [
+   "砧南小学校",
+   4
+  ],
+  [
+   "千歳台小学校",
+   4
+  ],
+  [
+   "城山小学校",
+   3
+  ],
+  [
+   "砧幼稚園",
+   3
+  ],
+  [
+   "赤堤小学校",
+   3
+  ],
+  [
+   "東深沢中学校",
+   3
+  ],
+  [
+   "船橋まちづくりセンター",
+   3
+  ],
+  [
+   "若林まちづくりセンター",
+   3
+  ],
+  [
+   "船橋二丁目公園",
+   3
+  ],
+  [
+   "宇奈根三角公園",
+   3
+  ],
+  [
+   "宇奈根東部記念公園",
+   3
+  ],
+  [
+   "大原かるがも公園",
+   3
+  ],
+  [
+   "明正公園",
+   3
+  ],
+  [
+   "給田西公園",
+   3
+  ],
+  [
+   "砧清掃事務所",
+   3
+  ],
+  [
+   "九品仏小学校",
+   3
+  ],
+  [
+   "太子堂保育園",
+   3
+  ],
+  [
+   "西弦巻保育園",
+   3
+  ],
+  [
+   "上馬保育園",
+   3
+  ],
+  [
+   "給田保育園",
+   3
+  ],
+  [
+   "北沢総合支所",
+   3
+  ],
+  [
+   "池尻複合施設",
+   3
+  ],
+  [
+   "山野区民集会所",
+   3
+  ],
+  [
+   "奥沢福祉園",
+   3
+  ],
+  [
+   "芦花小学校",
+   3
+  ],
+  [
+   "下馬図書館",
+   3
+  ],
+  [
+   "上用賀五丁目アパート",
+   3
+  ],
+  [
+   "寺町通り区民集会所",
+   3
+  ],
+  [
+   "九品仏緑道",
+   3
+  ],
+  [
+   "桜新町区民集会所",
+   3
+  ],
+  [
+   "下馬区民集会所",
+   3
+  ],
+  [
+   "喜多見地区会館",
+   3
+  ],
+  [
+   "北沢公園",
+   3
+  ],
+  [
+   "代沢せせらぎ公園",
+   3
+  ],
+  [
+   "等々力小学校",
+   3
+  ],
+  [
+   "東深沢小学校",
+   3
+  ],
+  [
+   "用賀小学校",
+   3
+  ],
+  [
+   "下北沢小学校",
+   3
+  ],
+  [
+   "砧中学校",
+   3
+  ],
+  [
+   "桜丘中学校",
+   3
+  ],
+  [
+   "船橋希望中学校",
+   3
+  ]
+ ],
+ "linkNote": "契約の相手の名前が年度のあいだで変わったもののうち、会社の公式の発表で、社名の変更・合併・事業の引きつぎと確かめられた組。2026-10-02 に確認。ここに無い組は、会社が入れかわったのか、社名が変わったのかを確かめていない。kind: rename＝商号変更（同じ会社）、merge＝合併・統合（前の会社は新しい会社に入った）、succeed＝会社分割などで事業を引きついだ（前の会社は別の名前で残っている）。"
+}

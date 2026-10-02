@@ -1,0 +1,16 @@
+{
+  "note": "契約の相手の名前が年度のあいだで変わったもののうち、会社の公式の発表で、社名の変更・合併・事業の引きつぎと確かめられた組。2026-10-02 に確認。ここに無い組は、会社が入れかわったのか、社名が変わったのかを確かめていない。kind: rename＝商号変更（同じ会社）、merge＝合併・統合（前の会社は新しい会社に入った）、succeed＝会社分割などで事業を引きついだ（前の会社は別の名前で残っている）。",
+  "links": [
+    { "from": "エヌ・ティ・ティ・インフラネット株式会社", "to": "NTTインフラネット株式会社", "kind": "rename", "date": "2025-07-01", "source": "https://www.nttinf.co.jp/news/05", "by": "NTTインフラネット「商号およびコーポレートロゴの変更について」" },
+    { "from": "東日本電信電話株式会社", "to": "NTT東日本株式会社", "kind": "rename", "date": "2025-07-01", "source": "https://www.ntt-east.co.jp/release/detail/20250509_02.html", "by": "NTT東日本「NTT東日本グループのCIの刷新について」" },
+    { "from": "エヌ・ティ・ティ・アドバンステクノロジ株式会社", "to": "NTTアドバンステクノロジ株式会社", "kind": "rename", "date": "2025-07-01", "source": "https://www.ntt-at.co.jp/news/2025/detail/release250701-01.html", "by": "NTTアドバンステクノロジ「社名およびコーポレートロゴの変更について」" },
+    { "from": "綜合警備保障株式会社", "to": "ALSOK株式会社", "kind": "rename", "date": "2025-07-16", "source": "https://www.alsok.co.jp/company/info/history.html", "by": "ALSOK「沿革」（2025年7月 商号変更）。日付は同社のニュース（2025年7月16日）による" },
+    { "from": "株式会社日立国際電気", "to": "株式会社国際電気", "kind": "rename", "date": "2024-12-27", "source": "https://www.kokusaidenki.co.jp/news/2024/news20241001.html", "by": "国際電気「商号変更に関するお知らせ」" },
+    { "from": "トッパン・フォームズ株式会社", "to": "TOPPANエッジ株式会社", "kind": "merge", "date": "2023-04-01", "source": "https://www.holdings.toppan.com/ja/news/2023/03/newsrelease230309.html", "by": "凸版印刷（現 TOPPANホールディングス）のニュースリリース。凸版印刷のセキュア事業とトッパン・フォームズの事業を統合して TOPPANエッジ を設立（2023年4月）" },
+    { "from": "凸版印刷株式会社", "to": "TOPPAN株式会社", "kind": "succeed", "date": "2023-10-01", "source": "https://www.holdings.toppan.com/ja/news/2023/03/newsrelease230309.html", "by": "凸版印刷のニュースリリース。持株会社体制への移行（2023年10月）で、凸版印刷は TOPPANホールディングス になり、事業は TOPPAN株式会社 などが継承" },
+    { "from": "TOPPANエッジ株式会社", "to": "TOPPAN株式会社", "kind": "merge", "date": "2026-04-01", "source": "https://www.holdings.toppan.com/ja/news/2026/04/newsrelease260401_1.html", "by": "TOPPANホールディングスのニュースリリース。TOPPANエッジ と TOPPANデジタル を TOPPAN株式会社 へ統合" },
+    { "from": "株式会社エヌ・ティ・ティ・データ", "to": "株式会社NTTデータ", "kind": "succeed", "date": "2023-07-01", "source": "https://www.nttdata.com/global/ja/news/release/2023/051207/", "by": "NTTデータ「持株会社体制への移行および国内事業会社の設立について」。もとの会社は NTTデータグループ になり、国内事業は吸収分割で 株式会社NTTデータ が継承" },
+    { "from": "パーソルワークスデザイン株式会社", "to": "パーソルビジネスプロセスデザイン株式会社", "kind": "merge", "date": "2024-10-01", "source": "https://www.persol-bd.co.jp/news/ppt/20241001/", "by": "パーソルビジネスプロセスデザイン「3社統合のお知らせ」" },
+    { "from": "HITOWAフードサービス株式会社", "to": "株式会社HITOWA", "kind": "merge", "date": "2025-10-01", "source": "https://www.hitowa.com/info/id1340.html", "by": "HITOWA「社名変更および組織再編に関するお知らせ」。HITOWAホールディングスが 株式会社HITOWA に社名を変え、HITOWAフードサービスを吸収合併" }
+  ]
+}
