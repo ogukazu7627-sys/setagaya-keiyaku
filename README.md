@@ -37,7 +37,8 @@ python3 -m http.server 5185 --directory site
 ## 公開と更新
 
 - Vercel の設定は `vercel.json`。Framework は Other、インストールとビルドは不要、Output Directory は `site`。
-- GitHub の `main` を本番公開用のブランチとして使用する。
+- GitHub の `main` に push すると、Vercel が自動で本番公開を更新する。Vercel の GitHub App には、このリポジトリのアクセスを許可している。
+- 独自ドメインは `keiyaku.civictech-setagaya.org`。Cloudflare の `keiyaku` CNAME を Vercel 指定の `a5b0214c6b2990f2.vercel-dns-016.com` に向け、プロキシは DNS のみに設定する。接続先を変更するときは Vercel の Domains 画面に表示される値を再確認する。
 - ソースと生成済みデータをリポジトリで管理する。原本PDF・OCR画像・抽出中間ファイル・認証情報はコミットしない。
 - データ更新時は検算を確認してから `site/data/` をコミットする。数値は契約額・発注見込額であり、実支払額ではない。収録範囲と未収録分の説明を維持する。
 - 既存のローカルサイトを編集しただけでは本リポジトリへ自動同期されない。更新対象を確認して反映する。
