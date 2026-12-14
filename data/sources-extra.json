@@ -1,9 +1,9 @@
 [
  {
   "pid": 8001,
-  "label": "経理課取扱い分（PDF：184KB）",
-  "url": "https://www.city.setagaya.lg.jp/documents/8001/kouji_zuikei_kutyou08.pdf",
-  "file": "kouji_zuikei_kutyou08.pdf",
+  "label": "経理課取扱い分（PDF：202KB）",
+  "url": "https://www.city.setagaya.lg.jp/documents/8001/kouji_zuikei_kutyou09.pdf",
+  "file": "kouji_zuikei_kutyou09.pdf",
   "year": 8,
   "dept": "経理課"
  },
@@ -97,7 +97,7 @@
  },
  {
   "pid": 8001,
-  "label": "8年度経理課取扱い分（CSV：22KB）",
+  "label": "8年度経理課取扱い分（CSV：8KB）",
   "url": "https://www.city.setagaya.lg.jp/documents/8001/08kutyou.csv",
   "file": "08kutyou.csv",
   "year": 8,
@@ -137,6 +137,15 @@
   "file": "m1120260911.pdf",
   "cyear": 8,
   "month": 9,
+  "dept": "経理課"
+ },
+ {
+  "pid": 8000,
+  "label": "11月（PDF：347KB）",
+  "url": "https://www.city.setagaya.lg.jp/documents/8000/m1120261117.pdf",
+  "file": "m1120261117.pdf",
+  "cyear": 8,
+  "month": 11,
   "dept": "経理課"
  },
  {

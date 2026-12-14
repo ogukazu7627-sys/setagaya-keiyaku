@@ -22,14 +22,20 @@ const COMP_BY_SLUG = new Map(COMP.map(c => [c.slug, c]));
 const ROWS = DATA.rows.map(r => {
   const o = { id: r[0], fy: r[1], d: r[2], e: r[3], t: r[4], v: r[5], c: COMP[r[6]], a: r[7], k: r[8], kw: r[9], o: r[10], s: r[11], p: r[12], f: r[13], sr: r[14], src: r[15], how: r[16], pl: r[17] ? r[17].split(',') : [], pp: r[18], x: DATA.extra[r[0]] || {} };
   o._s = norm([o.t, o.v, o.c.name, o.x.place, o.x.outline, o.x.no].filter(Boolean).join(' '));
+  // 区が持っている物を売った契約（清掃車両の売却など）。お金は区に入るので、額は sale に移し、区が払う額の合計には入れない
+  if (o.f.includes('s')) { o.sale = o.a; o.a = null; }
   o.c.rows.push(o);
   return o;
 });
 const BY_ID = new Map(ROWS.map(r => [r.id, r]));
+// 区が資料を差しかえて、契約のページの番号が変わったもの（前の番号 → いまの番号）。前のリンクからも開けるようにする
+const ALIAS = DATA.alias || {};
 const SERIES = new Map();
 for (const r of ROWS) if (r.sr >= 0) (SERIES.get(r.sr) || SERIES.set(r.sr, []).get(r.sr)).push(r);
 const isFirm = c => !c.kind;
 const has = r => r.a != null;                 // 契約金額がのっているか（見積合せの単価契約などは、のっていない）
+const sold = r => r.sale != null;             // 区が売った契約か（額は合計に入れない）
+const SOLD = '区が売った契約';
 const late = r => r.src === 'n';              // 公表が令和7年4月からの資料。年度のくらべでは別あつかいにする
 const kindIn = (k, y) => KIND[k].byYear[y]?.n > 0;
 
@@ -83,11 +89,12 @@ const ext = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${
 const chip = k => `<em class="chip">${esc(CAT[k].name)}</em>`;
 const more = at => `<a class="why" href="${U('about')}?at=${at}">くわしく</a>`;
 // 金額の合計。金額がのっていない契約しか無いときは「0円」ではなく「出せない」とする
-const totalOf = rows => { const p = rows.filter(has); return { v: sum(p), n: p.length, none: rows.length - p.length, ok: p.length > 0 || !rows.length }; };
-const bigTotal = rows => { const t = totalOf(rows); return t.ok ? big(t.v) : '<span class="bignum na"><b>—</b><small>合計は出せません</small></span>'; };
-const sumText = rows => { const t = totalOf(rows); return t.ok ? yenLong(t.v) : '合計は出せません（金額の記載なし）'; };
-const sumShort = rows => { const t = totalOf(rows); return t.ok ? yen(t.v) : '記載なし'; };
-const noneNote = rows => { const n = rows.filter(r => !has(r)).length; return n ? `金額の記載がない${num(n)}件はのぞく` : ''; };
+// 区が売った契約は、区が払う額ではないので合計に入れない。それしか無いときは「0円」でなく、そうと書く
+const totalOf = rows => { const p = rows.filter(has), sd = rows.filter(sold); return { v: sum(p), n: p.length, none: rows.length - p.length - sd.length, sold: sd.length, ok: p.length > 0 || !rows.length, onlySold: !p.length && sd.length === rows.length && sd.length > 0 }; };
+const bigTotal = rows => { const t = totalOf(rows); return t.ok ? big(t.v) : t.onlySold ? `<span class="bignum na"><b>—</b><small>${SOLD}だけです</small></span>` : '<span class="bignum na"><b>—</b><small>合計は出せません</small></span>'; };
+const sumText = rows => { const t = totalOf(rows); return t.ok ? yenLong(t.v) : t.onlySold ? `${SOLD}だけ（区に入る額 ${yenLong(sum(rows, r => r.sale))}）` : '合計は出せません（金額の記載なし）'; };
+const sumShort = rows => { const t = totalOf(rows); return t.ok ? yen(t.v) : t.onlySold ? SOLD : '記載なし'; };
+const noneNote = rows => { const n = rows.filter(r => !has(r) && !sold(r)).length, sd = rows.filter(sold).length; return [n ? `金額の記載がない${num(n)}件` : '', sd ? `${SOLD}${num(sd)}件` : ''].filter(Boolean).join('と') + (n || sd ? 'はのぞく' : ''); };
 const FLAG = {
   u: ['単価契約', '1回・1個あたりの値段を決める契約。のっている金額は、このくらい頼むだろうという見込みの額（発注見込額）で、実際に払った額ではありません。'],
   l: ['長期継続契約', '年度をまたいで続ける契約。のっている金額は、期間ぜんぶの額です。'],
@@ -99,13 +106,14 @@ const FLAG = {
   r: ['文字を復元した行', '原本のPDFから文字をそのまま取り出せなかったので、ほかの月のPDFと同じ字形の番号から復元しました。原本の画像と見くらべて確かめています。'],
   c: ['CSVで補った行', 'PDFの表からはみ出していた、または件名が途中で切れていたので、区が公開しているCSV（オープンデータ）の内容で補いました。'],
   w: ['契約日が年度の外', '契約日が、のっている一覧の年度の外になっています。原本のままにして、一覧の年度の契約として数えています。'],
+  s: [SOLD, '区が持っている物（使わなくなった車両など）を、相手に売った契約です。お金は相手から区に入ります。区が払う額ではないので、このサイトの契約金額の合計には入れていません。'],
 };
 const NO_AMOUNT = '1回・1個あたりの値段を決める契約。この資料には、契約金額（見込みの総額）がのっていません。';
-const flagText = (f, r) => (f === 'u' && !has(r) ? NO_AMOUNT : FLAG[f][1]);
+const flagText = (f, r) => (f === 'u' && sold(r) ? '1回・1個あたりの値段を決める契約。のっている額は見込みの額で、実際に区に入った額ではありません。' : f === 'u' && !has(r) ? NO_AMOUNT : FLAG[f][1]);
 const FORM = ['u', 'l', 'g', 'd'];
 const formOf = r => FORM.filter(f => r.f.includes(f)).map(f => FLAG[f][0]).join('・') || 'ふつうの契約';
 const howTag = r => `<em class="tag how how-${r.how}">${HOW[r.how]}</em>`;
-const listTags = r => howTag(r) + [...r.f].filter(f => 'ulg'.includes(f) || (f === 'y' && !r.f.includes('l'))).map(f => `<em class="tag">${f === 'y' ? '1年ごえ' : FLAG[f][0]}</em>`).join('');
+const listTags = r => howTag(r) + [...r.f].filter(f => 'ulgs'.includes(f) || (f === 'y' && !r.f.includes('l'))).map(f => `<em class="tag${f === 's' ? ' sold' : ''}">${f === 'y' ? '1年ごえ' : FLAG[f][0]}</em>`).join('');
 const srcUrl = (s, p) => `${SRC[s].url}#page=${p}`;
 const compLink = (c, y = Y) => `<a href="${U('company/' + c.slug, y)}">${esc(c.name)}</a>`;
 const vendorText = r => r.v || '（原本の相手方の欄が空白）';
@@ -113,10 +121,11 @@ const vendorText = r => r.v || '（原本の相手方の欄が空白）';
 const months = r => days(r.d, r.e) / 30.44;
 const basis = r => `${span(r.d, r.e)}ぶんの${r.f.includes('u') ? '見込額' : r.f.includes('g') ? '概算額' : '契約額'}`;
 const amtCell = r => {
+  if (sold(r)) { const p = yenParts(r.sale); return `<b class="sold">${p.n}</b><small>${p.u}</small><small class="basis">区に入る額（合計に入れない）</small>`; }
   if (has(r)) { const p = yenParts(r.a); return `<b>${p.n}</b><small>${p.u}</small><small class="basis${months(r) > 12.5 ? ' long' : ''}">${esc(basis(r))}</small>`; }
   return `<b class="na">金額の記載なし</b>${r.x.win ? `<small class="est">見積額 ${esc(yen(r.x.win))}</small>` : ''}<small class="basis">${esc(span(r.d, r.e))}の単価契約</small>`;
 };
-const amtText = r => (has(r) ? yenLong(r.a) : r.x.win ? `記載なし（落札した見積額 ${yenLong(r.x.win)}）` : '記載なし（単価契約）');
+const amtText = r => (sold(r) ? `${yenLong(r.sale)}（${SOLD}。区に入る額）` : has(r) ? yenLong(r.a) : r.x.win ? `記載なし（落札した見積額 ${yenLong(r.x.win)}）` : '記載なし（単価契約）');
 
 // さがした言葉に色をつける。norm（全角半角・かな）でそろえた文字と、もとの文字の位置を対応させる
 function hl(text, words) {
@@ -180,14 +189,14 @@ const yearNotes = (y = Y) => {
 const byComp = rows => {
   const m = new Map();
   for (const r of rows) {
-    const e = m.get(r.c) || m.set(r.c, { c: r.c, n: 0, a: 0, p: 0, ln: 0, la: 0 }).get(r.c);
-    e.n++; e.a += r.a || 0; e.p += has(r);
+    const e = m.get(r.c) || m.set(r.c, { c: r.c, n: 0, a: 0, p: 0, ln: 0, la: 0, s: 0 }).get(r.c);
+    e.n++; e.a += r.a || 0; e.p += has(r); e.s += sold(r);
     if (has(r) && months(r) > 12.5) { e.ln++; e.la += r.a; }   // 1年をこえる契約（期間ぜんぶの額で入っている）
   }
   return [...m.values()].sort((a, b) => b.a - a.a || b.n - a.n);
 };
 const compSub = x => `${num(x.n)}件${x.ln ? `・うち1年をこえる契約 ${num(x.ln)}件（${yen(x.la)}）` : ''}`;
-const compVal = x => (x.p ? yen(x.a) : '記載なし');
+const compVal = x => (x.p ? yen(x.a) : x.s === x.n ? SOLD : '記載なし');
 const byCat = rows => CATS.map(c => { const rs = rows.filter(r => r.k === c.id); return { c: CAT[c.id], n: rs.length, a: sum(rs), rs }; });
 // 年度ごとの棒。公表が令和7年4月からの資料（工事請負契約締結状況）の分は、白ぬきで上に積む
 const yearCols = (rows, label, hrefOf) => columns(YEARS.map(y => {
@@ -197,11 +206,12 @@ const yearCols = (rows, label, hrefOf) => columns(YEARS.map(y => {
 }), { label });
 const yearTable = rows => tableTwin('表で見る', ['年度', '契約金額の合計', '件数', `うち ${KIND.n.short}`, '金額の記載がない契約'], YEARS.map(y => {
   const rs = rows.filter(r => r.fy === y), lt = rs.filter(late);
-  return [yearName(y), sumText(rs), num(rs.length) + '件', lt.length ? `${yenLong(sum(lt))}・${num(lt.length)}件` : kindIn('n', y) ? '0件' : '資料なし', num(rs.filter(r => !has(r)).length) + '件'];
+  return [yearName(y), sumText(rs), num(rs.length) + '件', lt.length ? `${yenLong(sum(lt))}・${num(lt.length)}件` : kindIn('n', y) ? '0件' : '資料なし', num(rs.filter(r => !has(r) && !sold(r)).length) + '件'];
 }));
 const figNotes = rows => (Object.keys(PARTIAL).length ? `<p class="fig-note"><i class="hatch-key"></i>しま模様は、年度の途中までの数字です（${Object.keys(PARTIAL).map(y => reiwa(+y)).join('、')}）。</p>` : '')
   + (rows.some(late) ? `<p class="fig-note"><i class="late-key"></i>白ぬきは「${esc(KIND.n.name)}」（予定価格3,000万円〜1億8,000万円の工事）の分です。この資料は${LATE_FROM}からしか公表されていないので、前の年度とくらべるときは、白ぬきをのぞいて見てください。</p>` : '')
-  + (rows.some(r => !has(r)) ? `<p class="fig-note">契約金額がのっていない単価契約（${num(rows.filter(r => !has(r)).length)}件）は、件数にだけ入っています。${more('notes')}</p>` : '');
+  + (rows.some(r => !has(r) && !sold(r)) ? `<p class="fig-note">契約金額がのっていない単価契約（${num(rows.filter(r => !has(r) && !sold(r)).length)}件）は、件数にだけ入っています。${more('notes')}</p>` : '')
+  + (rows.some(sold) ? `<p class="fig-note">${SOLD}（${num(rows.filter(sold).length)}件・区に入る額 ${esc(yen(sum(rows.filter(sold), r => r.sale)))}）は、区が払う額ではないので、金額の合計に入れず、件数にだけ入っています。${more('notes')}</p>` : '');
 
 // のっている契約・のっていない契約の図（決め方ごと）。件数と、押して開く一覧の条件を同じにする
 const COVER = [
@@ -486,7 +496,7 @@ function pageCompany(slug) {
     <section class="block two">
       <div>
         ${sec('By year', '年度ごとの契約金額')}
-        ${yearCols(all, `${c.name}の年度ごとの契約金額`, y => U('company/' + slug, y))}
+        ${all.some(has) ? yearCols(all, `${c.name}の年度ごとの契約金額`, y => U('company/' + slug, y)) : `<p class="empty">${all.every(sold) ? `${SOLD}だけなので、区が払う額のグラフはありません。` : '契約金額がのっていない契約だけなので、グラフはありません。'}</p>`}
         ${figNotes(all)}${yearTable(all)}
       </div>
       <div>
@@ -512,13 +522,13 @@ const FILTERS = [
   ['h', '決め方', () => Object.entries(HOW)],
   ['r', '資料', () => KINDS.map(k => [k.id, k.short])],
   ['z', '金額', () => [...SIZE_BINS.map((b, i) => [SIZE_KEY[i], b[2]]), ['na', '金額の記載なし']]],
-  ['f', '契約のかたち', () => ['u', 'l', 'g', 'y'].map(f => [f, FLAG[f][0]])],
+  ['f', '契約のかたち', () => ['u', 'l', 'g', 'y', 's'].map(f => [f, FLAG[f][0]])],
   ['o', '担当', () => DEPT.map((d, i) => [String(i), d])],
 ];
 function matcher(st, comp) {
   const words = norm(st.q || '').split(/\s+/).filter(Boolean), z = SIZE_KEY.indexOf(st.z);
   return r => (!comp || r.c === comp) && (!st.k || r.k === st.k) && (!st.p || r.pl.includes(st.p)) && (!st.h || r.how === st.h) && (!st.r || r.src === st.r)
-    && (!st.o || r.o === +st.o) && (!st.f || r.f.includes(st.f)) && (!st.z || (st.z === 'na' ? !has(r) : has(r) && z >= 0 && r.a >= SIZE_BINS[z][0] && r.a < SIZE_BINS[z][1]))
+    && (!st.o || r.o === +st.o) && (!st.f || r.f.includes(st.f)) && (!st.z || (st.z === 'na' ? !has(r) && !sold(r) : has(r) && z >= 0 && r.a >= SIZE_BINS[z][0] && r.a < SIZE_BINS[z][1]))
     && words.every(w => r._s.includes(w));
 }
 function pageFind(q) {
@@ -549,7 +559,8 @@ function pageFind(q) {
     document.getElementById('findActive').innerHTML = act.length ? `<span>いまの条件:</span>${act.map(([k, v]) => `<button type="button" class="fchip" data-clear="${k}" aria-label="${esc(labelOf(k, v))} をはずす">${esc(labelOf(k, v))}<i aria-hidden="true">×</i></button>`).join('')}${act.length > 1 ? '<button type="button" class="fchip all" data-clear="*">条件をぜんぶはずす</button>' : ''}` : '';
     const p = new URLSearchParams([...Object.entries(st).filter(([key, v]) => v && !(key === 's' && v === 'a')), ...(comp ? [['c', comp.kind || comp.name]] : [])]);
     const t = totalOf(current);
-    document.getElementById('findHead').innerHTML = `<b>${num(current.length)}</b>件　${!current.length ? '' : t.ok ? `合計 <b>${esc(yenLong(t.v))}</b>${t.none ? `<small>（金額の記載がない${num(t.none)}件をのぞく）</small>` : ''}` : `合計は出せません<small>（どれも契約金額の記載がない契約のため。0円ではありません）</small>`}`;
+    const leave = [t.none ? `金額の記載がない${num(t.none)}件` : '', t.sold ? `${SOLD}${num(t.sold)}件` : ''].filter(Boolean).join('と');
+    document.getElementById('findHead').innerHTML = `<b>${num(current.length)}</b>件　${!current.length ? '' : t.ok ? `合計 <b>${esc(yenLong(t.v))}</b>${leave ? `<small>（${leave}をのぞく）</small>` : ''}` : t.onlySold ? `どれも${SOLD}です<small>（区に入る額 ${esc(yenLong(sum(current, r => r.sale)))}。区が払う額の合計には入れていません）</small>` : `合計は出せません<small>（どれも契約金額の記載がない契約のため。0円ではありません）</small>`}`;
     if (current.length) document.getElementById('findList').innerHTML = pager(current, r => crow(r, Y, words));
     else {
       // 0件のとき: 条件を1つはずすと何件になるかを出す
@@ -576,8 +587,8 @@ function pageFind(q) {
     document.getElementById('findQ').focus();
   });
   document.getElementById('csvBtn').addEventListener('click', () => {
-    const head = ['年度', '契約日', '工（納）期', '件名', '契約相手方', '契約金額（円）', '決め方', '分野（このサイトの分類）', '場所・対象（このサイトの札）', '担当', '予定価格（円）', '落札率（%）', '落札した見積額（円）', '資料', '原本PDF', 'PDFのページ', '紙面の頁'];
-    const body = current.map(r => [reiwa(r.fy), r.d, r.e, r.t, r.v, r.a ?? '', r.x.method || HOW[r.how], CAT[r.k].name, r.pl.map(p => PLACE[p].name).join('／'), DEPT[r.o], r.x.planned ?? '', r.x.rate ?? '', r.x.win ?? '', KIND[r.src].name, SRC[r.s].url, r.p, r.pp ?? '']);
+    const head = ['年度', '契約日', '工（納）期', '件名', '契約相手方', '契約金額（円）', '区が売った額（円。合計に入れていない）', '決め方', '分野（このサイトの分類）', '場所・対象（このサイトの札）', '担当', '予定価格（円）', '落札率（%）', '落札した見積額（円）', '資料', '原本PDF', 'PDFのページ', '紙面の頁'];
+    const body = current.map(r => [reiwa(r.fy), r.d, r.e, r.t, r.v, r.a ?? '', r.sale ?? '', r.x.method || HOW[r.how], CAT[r.k].name, r.pl.map(p => PLACE[p].name).join('／'), DEPT[r.o], r.x.planned ?? '', r.x.rate ?? '', r.x.win ?? '', KIND[r.src].name, SRC[r.s].url, r.p, r.pp ?? '']);
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv([head, ...body])], { type: 'text/csv' }));
     a.download = `setagaya-keiyaku-${ykey()}.csv`;
@@ -612,8 +623,8 @@ const TEL = { n: '03-5432-2145' };
 // 資料に書かれていないことを確かめる方法。区に伝える情報もまとめる
 function askBox(r) {
   const kind = KIND[r.src], x = r.x;
-  const tell = [`資料: 世田谷区「${kind.name}」（${SRC[r.s].name}、${whereText(r)}）`, x.no ? `契約番号: ${x.no}` : '', `契約日: ${jdate(r.d)}`, `件名: ${r.t}`, `契約相手方: ${vendorText(r)}`, `契約金額: ${has(r) ? num(r.a) + '円' : '記載なし（単価契約）'}`].filter(Boolean).join('\n');
-  const missing = [r.src === 'z' ? '随意契約にした理由' : '', '仕様（頼んだ仕事の中身や数量）', '金額の内わけ', !has(r) ? '単価と、見込みの数量' : '', '実際に払った額'].filter(Boolean);
+  const tell = [`資料: 世田谷区「${kind.name}」（${SRC[r.s].name}、${whereText(r)}）`, x.no ? `契約番号: ${x.no}` : '', `契約日: ${jdate(r.d)}`, `件名: ${r.t}`, `契約相手方: ${vendorText(r)}`, sold(r) ? `契約金額（区が売った額）: ${num(r.sale)}円` : `契約金額: ${has(r) ? num(r.a) + '円' : '記載なし（単価契約）'}`].filter(Boolean).join('\n');
+  const missing = [r.src === 'z' ? '随意契約にした理由' : '', '仕様（頼んだ仕事の中身や数量）', '金額の内わけ', !has(r) && !sold(r) ? '単価と、見込みの数量' : '', sold(r) ? '実際に区に入った額' : '実際に払った額'].filter(Boolean);
   return `<section class="ask-box" id="askbox">
     <h2>もっとくわしく知りたいとき</h2>
     <p>区のこの資料には、${missing.join('、')}は書かれていません。次の方法で確かめられます。</p>
@@ -627,10 +638,10 @@ function askBox(r) {
   </section>`;
 }
 function pageContract(id) {
-  const r = BY_ID.get(id);
+  const r = BY_ID.get(id) || BY_ID.get(ALIAS[id]);
   if (!r) return pageNotFound();
-  // 年度は、いつもこの契約の年度にそろえる（年度の切りかえは、同じ件名のほかの年度の契約へ進む）
-  if (Y !== r.fy) { Y = r.fy; history.replaceState(history.state, '', U('c/' + id, r.fy)); }
+  // 年度は、いつもこの契約の年度にそろえる（年度の切りかえは、同じ件名のほかの年度の契約へ進む）。前の番号で来たら、いまの番号にする
+  if (Y !== r.fy || id !== r.id) { Y = r.fy; history.replaceState(history.state, '', U('c/' + r.id, r.fy)); }
   const c = CAT[r.k], x = r.x, kind = KIND[r.src], ser = seriesOf(r), others = r.c.rows.filter(o => o !== r && o.fy === r.fy).sort(byAmount);
   const twin = y => { const rs = ser.filter(o => o.fy === y); return rs.find(o => o.c === r.c) || [...rs].sort(byAmount)[0]; };
   switchOverride = `${YEARS.map(y => { const o = y === r.fy ? r : twin(y), sm = `<small${PARTIAL[y] ? ' class="part"' : ''}>${PARTIAL[y] ? partNote(y) : '年度'}</small>`;
@@ -641,7 +652,8 @@ function pageContract(id) {
   const t0 = Date.parse(`${fy0}-04-01`), t1 = Date.parse(`${fyEnd + 1}-04-01`), pos = d => (Date.parse(d) - t0) / (t1 - t0) * 100;
   const fyList = Array.from({ length: fyEnd - fy0 + 1 }, (_, i) => fy0 + i);
   // 同じ件名の、年度ごとの動き。契約金額がどれにものっていないとき（見積合せの単価契約）は、落札した見積額でくらべる
-  const useWin = ser.every(o => !has(o)) && ser.some(o => o.x.win), val = o => (useWin ? o.x.win || 0 : o.a || 0), valName = useWin ? '落札した見積額' : '金額';
+  const useWin = ser.every(o => !has(o)) && ser.some(o => o.x.win), useSale = ser.every(sold);
+  const val = o => (useWin ? o.x.win || 0 : useSale ? o.sale : o.a || 0), valName = useWin ? '落札した見積額' : useSale ? '区に入る額' : '金額';
   const hist = YEARS.map(y => ({ y, rs: ser.filter(o => o.fy === y).sort(byAmount) }));
   const flat = hist.flatMap(h => h.rs);
   const changes = [];
@@ -649,7 +661,7 @@ function pageContract(id) {
     const a = hist[i - 1], b = hist[i];
     if (!a.rs.length || !b.rs.length) continue;
     const ca = new Set(a.rs.map(o => o.c)), cb = new Set(b.rs.map(o => o.c));
-    const sa = sum(a.rs, val), sb = sum(b.rs, val), same = [...cb].some(o => ca.has(o)), comparable = useWin || [...a.rs, ...b.rs].every(has), path = same ? null : linkBetween(ca, cb);
+    const sa = sum(a.rs, val), sb = sum(b.rs, val), same = [...cb].some(o => ca.has(o)), comparable = useWin || useSale || [...a.rs, ...b.rs].every(has), path = same ? null : linkBetween(ca, cb);
     const cond = [];   // 金額のほかに、資料から分かる条件のちがい
     const sp = rs => [...new Set(rs.map(o => span(o.d, o.e)))].join('・'), fm = rs => [...new Set(rs.map(formOf))].join('・'), hw = rs => [...new Set(rs.map(o => HOW[o.how]))].join('・');
     if (sp(a.rs) !== sp(b.rs)) cond.push(`期間が ${sp(a.rs)} → ${sp(b.rs)}`);
@@ -663,7 +675,7 @@ function pageContract(id) {
   const howNote = { z: r.src === 'z' ? '区の資料には、随意契約にした理由は書かれていません' : '', m: `見積日 ${x.est ? esc(jdate(x.est)) : ''}。${x.bids ? `${num(x.bids.length)}社が名前をつらねています` : ''}`, b: esc(HOW_LEAD.b) }[r.how];
   // 契約金額と、落札した見積額の関係が読みとれないとき（ふつうは契約金額＝見積額×1.1）
   const gap = has(r) && x.win && Math.abs(r.a - x.win * 1.1) >= 1;
-  const perMonth = o => { const v = useWin ? o.x.win : o.a; return v ? yen(v / Math.max(months(o), 1)) : '—'; };
+  const perMonth = o => { const v = useWin ? o.x.win : useSale ? o.sale : o.a; return v ? yen(v / Math.max(months(o), 1)) : '—'; };
   const diff = (o, f) => { const i = flat.indexOf(o); const p = flat.slice(0, i).reverse().find(q => q.fy < o.fy); return p && f(p) !== f(o) ? ' class="chg"' : ''; };
   app.innerHTML = `<div class="page">
     <nav class="crumb"><a href="${U('', r.fy)}">ホーム</a><a href="${U('field/' + r.k, r.fy)}">${esc(c.name)}</a><span>契約</span></nav>
@@ -672,7 +684,8 @@ function pageContract(id) {
         <p class="khead-meta">${chip(r.k)}${listTags(r)}<span>${esc(reiwa(r.fy))}</span></p>
         <h1>${esc(r.t)}</h1>
         <p class="khead-v">${r.c.kind === 'blank' ? esc(vendorText(r)) : compLink(r.c, r.fy)}${r.v && norm(r.v) !== norm(r.c.name) && !r.c.kind ? `<small>原本の書き方: ${esc(r.v)}</small>` : ''}</p>
-        ${has(r) ? `<p class="khead-amt">${big(r.a, 'xl')}<span class="raw">${num(r.a)}円<b class="basis-big${months(r) > 12.5 ? ' long' : ''}">${esc(basis(r))}</b></span></p>`
+        ${sold(r) ? `<p class="khead-amt sold">${big(r.sale, 'xl')}<span class="raw">${num(r.sale)}円<b class="basis-big">${SOLD}。区に入る額</b></span></p>`
+    : has(r) ? `<p class="khead-amt">${big(r.a, 'xl')}<span class="raw">${num(r.a)}円<b class="basis-big${months(r) > 12.5 ? ' long' : ''}">${esc(basis(r))}</b></span></p>`
     : `<p class="khead-amt none"><span class="na-big">契約金額の記載なし<small>単価契約</small></span>${x.win ? `<span class="raw">落札した見積額 <b>${esc(yenLong(x.win))}</b>（${num(x.win)}円）</span>` : ''}</p>`}
       </header>
       <div class="period" role="img" aria-label="契約の期間: ${esc(jdate(r.d))}から${esc(jdate(r.e))}まで">
@@ -685,7 +698,7 @@ function pageContract(id) {
         ${kv('契約日', esc(jdate(r.d)))}
         ${kv('工（納）期', esc(jdate(r.e)), '仕事を終える・品物を納める期限')}
         ${kv('契約相手方', esc(vendorText(r)))}
-        ${kv('契約金額', has(r) ? esc(yenLong(r.a)) : '記載なし', has(r) ? `${num(r.a)}円。${esc(basis(r))}${months(r) > 12.5 ? `（1か月あたり 約${esc(yen(r.a / months(r)))}）` : ''}` : `単価契約のため、この資料には総額がのっていません。${more('notes')}`)}
+        ${sold(r) ? kv('売った額', esc(yenLong(r.sale)), `${num(r.sale)}円。区が相手に売った額で、お金は区に入ります。区が払う額ではないので、このサイトの合計には入れていません。${more('notes')}`) : kv('契約金額', has(r) ? esc(yenLong(r.a)) : '記載なし', has(r) ? `${num(r.a)}円。${esc(basis(r))}${months(r) > 12.5 ? `（1か月あたり 約${esc(yen(r.a / months(r)))}）` : ''}` : `単価契約のため、この資料には総額がのっていません。${more('notes')}`)}
         ${kv('決め方', esc(x.method || HOW[r.how]), howNote)}
         ${x.planned ? kv('予定価格', esc(yenLong(x.planned)), `${num(x.planned)}円。区があらかじめ見積もった上限の額`) : ''}
         ${x.rate != null ? kv('落札率', `${x.rate.toFixed(2)}%<span class="meter" aria-hidden="true"><i style="--v:${Math.min(1, x.rate / 100)}"></i></span>`, '契約金額 ÷ 予定価格（原本の数字）') : ''}
@@ -748,6 +761,7 @@ function pageTrend() {
   let movers = [], swapped = [], born = [], gone = [], pairs = 0, noAmt = 0;
   if (prev) {
     for (const [, rs] of SERIES) {
+      if (rs.every(sold)) continue;
       const a = rs.filter(r => r.fy === prev), b = rs.filter(r => r.fy === cur);
       if (!a.length || !b.length) continue;
       pairs++;
@@ -758,8 +772,8 @@ function pageTrend() {
     const keyIn = y => new Set(ROWS.filter(r => r.fy === y && r.sr >= 0).map(r => r.sr));
     const inPrev = keyIn(prev), inCur = keyIn(cur);
     // 資料そのものが片方の年度に無いもの（工事請負契約締結状況）は、「はじめて」「見当たらない」に入れない
-    born = ROWS.filter(r => r.fy === cur && kindIn(r.src, prev) && (r.sr < 0 || !inPrev.has(r.sr))).sort(byAmount);
-    gone = ROWS.filter(r => r.fy === prev && kindIn(r.src, cur) && (r.sr < 0 || !inCur.has(r.sr))).sort(byAmount);
+    born = ROWS.filter(r => r.fy === cur && !sold(r) && kindIn(r.src, prev) && (r.sr < 0 || !inPrev.has(r.sr))).sort(byAmount);
+    gone = ROWS.filter(r => r.fy === prev && !sold(r) && kindIn(r.src, cur) && (r.sr < 0 || !inCur.has(r.sr))).sort(byAmount);
   }
   const fairPair = !!prev && !PARTIAL[cur];
   const mrow = m => `<li><a class="crow" href="${U('c/' + m.r.id, m.r.fy)}"><span class="crow-main"><b>${esc(m.r.t)}</b><span class="crow-v">${esc(m.r.c.name)}</span></span>
@@ -878,6 +892,7 @@ function pageAbout() {
         <li>金額の小さい契約（少額随意契約）は、どの資料でものぞかれています。</li>
         <li>「工事請負契約締結状況」には随意契約の行もあり、そのうち${num(INFO.dup)}件は「随意契約締結状況（工事請負契約）」にも同じ契約がのっていました（件名と契約金額が同じ）。1件にまとめ、理由と、予定価格・落札率の両方を出しています。</li>
         <li>見積合せで、落札者が決まらなかった（不調の）${num(INFO.fucho)}件は、契約になっていないので、一覧に入れていません。</li>
+        ${INFO.later?.length ? `<li>見積合せ結果には、まだ始まっていない年度（${[...new Set(INFO.later.map(l => reiwa(l.fy)))].join('・')}）の4月1日から始まる契約が${num(INFO.later.length)}件のっています（${INFO.later.map(l => `${ext(srcUrl(l.s, l.p), l.t)}`).join('、')}）。その年度のほかの資料がそろってから入れます。</li>` : ''}
         <li>区は、随意契約（物品・委託）を翌々月の末ごろに、見積合せ結果を実施のつど、公表しています。</li>
       </ul>
     </section>
@@ -897,7 +912,8 @@ function pageAbout() {
         <li><b>金額は「契約した額」です。</b>実際に払った額（決算）とはちがいます。</li>
         <li><b>何の期間の額か</b>を、金額のすぐ下に出しています（例: 「1年間ぶんの見込額」「約3年ぶんの契約額」）。1年の見込額と、何年かぶんの総額がならぶことがあるためです。</li>
         <li><b>単価契約</b>の金額は、随意契約（物品・委託）の資料に「発注見込額である」と書かれています。このくらい頼むだろうという見込みで、実際の額ではありません。</li>
-        <li><b>見積合せと工事の単価契約</b>は、資料に契約金額がのっていません（${num(ROWS.filter(r => !has(r)).length)}件）。件数には入れ、金額の合計からはのぞいています。金額がのっていない契約しか無いときは、合計を「0円」とせず「出せません」と書きます。見積合せでは、かわりに落札した見積額を出しています。</li>
+        <li><b>見積合せと工事の単価契約</b>は、資料に契約金額がのっていません（${num(ROWS.filter(r => !has(r) && !sold(r)).length)}件）。件数には入れ、金額の合計からはのぞいています。金額がのっていない契約しか無いときは、合計を「0円」とせず「出せません」と書きます。見積合せでは、かわりに落札した見積額を出しています。</li>
+        <li><b>${SOLD}</b>（${num(META.sold.n)}件、区に入る額 ${esc(yenLong(META.sold.sum))}）も、随意契約の資料にのっています。区が持っている物（使わなくなった清掃車両、回収した電池など）を、相手に売った契約です。お金は区に入るので、区が払う額の合計には入れず、件数と一覧にだけ入れています。一覧では「${SOLD}」の札を付けています（<a href="${U('find', 'all')}?f=s">一覧を見る</a>）。</li>
         <li><b>年度をまたぐ契約</b>（長期継続契約など）は、結んだ年度に、期間ぜんぶの額でのっています。年度ごとの合計には、そのまま足しています。</li>
         <li><b>年度</b>は、契約日で分けています（4月1日から翌年3月31日まで）。随意契約（工事）だけは、区の年度ごとの一覧にしたがっています。</li>
         <li><b>年度のくらべ</b>では、${LATE_FROM}からしか公表されていない「工事請負契約締結状況」を白ぬきで分けて出しています。</li>
@@ -922,8 +938,9 @@ function pageAbout() {
     <section class="block">
       ${h('method')}
       <ul class="plain">
-        <li>ぜんぶで${num(META.count)}件、契約金額の合計は${esc(yenLong(META.sum))}です（金額がのっている契約の合計）。PDFは${num(zFiles.length + exFiles.length)}本・${num(sum([...zFiles, ...exFiles], s => s.pages))}ページを読みました。</li>
+        <li>ぜんぶで${num(META.count)}件、契約金額の合計は${esc(yenLong(META.sum))}です（金額がのっている契約の合計。${SOLD}はのぞく）。PDFは${num(zFiles.length + exFiles.length)}本・${num(sum([...zFiles, ...exFiles], s => s.pages))}ページを読みました。</li>
         <li><b>随意契約（物品・委託）:</b> 表の1行を契約1件として取り出しました（${num(z.length)}件）。表の罫線から読んだ行の数と、ページの文字を行ごとに読んで数えた契約の数を、ページごとに突き合わせ、ぜんぶのページで一致しています。原本には合計の欄が無いので、金額の合計での検算はできません。件名の欄は${META.titleLimit}文字までなので、ちょうど${META.titleLimit}文字の件名（${num(ROWS.filter(r => r.f.includes('x')).length)}件）は終わりが切れていることがあり、印をつけています。文字をそのまま取り出せないPDF 3本は、ほかのPDFと同じ字形の番号から文字を復元し（${num(ROWS.filter(r => r.f.includes('r')).length)}件）、原本の画像と見くらべて確かめました。</li>
+        ${(META.revisions || []).map(v => `<li><b>区が差しかえた資料:</b> ${esc(v.what)}は、区が${esc(jdate(v.date))}に差しかえた版を読んでいます。${esc(v.text)}前の版で共有された契約のページのリンクは、いまの版の同じ契約にうつるようにしています。</li>`).join('')}
         ${missingOf('all').map(s => `<li><b>読めていない月:</b> 随意契約（物品・委託）の${esc(reiwa(s.fy))}・${esc(s.dept)}取扱い分・${s.month}月。区のページのリンク先が、別の月のファイルになっています。</li>`).join('')}
         <li><b>随意契約（工事）:</b> PDFの表から読み、区が公開しているCSV（オープンデータ）と契約番号ごとに突き合わせました。CSVにある${num(INFO.csv.rows)}件のうち${num(INFO.csv.same)}件が一致、${num(INFO.csv.diff)}件はCSV側の欄が空または別の書き方（PDFのままにしています）。PDFの表からはみ出していた${num(INFO.csv.added)}件と、件名が切れていた${num(INFO.csv.fixed)}件は、CSVで補いました。CSVは令和5年度の一部と教育総務課の多くが公開されていないので、PDFを正としています。</li>
         <li><b>見積合せ:</b> 1ページが1件の「見積経過調書」です。落札者の欄の会社と、業者の一覧で「落札」の印がある会社が同じこと、順位が見積金額の小さい順になっていることを、ぜんぶの調書で確かめました。</li>
