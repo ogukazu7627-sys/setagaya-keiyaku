@@ -3,17 +3,49 @@
   "year": 8,
   "dept": "経理課",
   "month": 4,
-  "label": "4月（PDF：562KB）",
-  "url": "https://www.city.setagaya.lg.jp/documents/8002/z20260430_0819.pdf",
-  "file": "z20260430_0819.pdf"
+  "label": "4月（PDF：564KB）",
+  "url": "https://www.city.setagaya.lg.jp/documents/8002/z20260430_1130.pdf",
+  "file": "z20260430_1130.pdf"
  },
  {
   "year": 8,
   "dept": "経理課",
   "month": 5,
-  "label": "5月（PDF：235KB）",
-  "url": "https://www.city.setagaya.lg.jp/documents/8002/z20260531_0731.pdf",
-  "file": "z20260531_0731.pdf"
+  "label": "5月（PDF：239KB）",
+  "url": "https://www.city.setagaya.lg.jp/documents/8002/z20260531_1130.pdf",
+  "file": "z20260531_1130.pdf"
+ },
+ {
+  "year": 8,
+  "dept": "経理課",
+  "month": 6,
+  "label": "6月（PDF：252KB）",
+  "url": "https://www.city.setagaya.lg.jp/documents/8002/z20260630_1130.pdf",
+  "file": "z20260630_1130.pdf"
+ },
+ {
+  "year": 8,
+  "dept": "経理課",
+  "month": 7,
+  "label": "7月（PDF：232KB）",
+  "url": "https://www.city.setagaya.lg.jp/documents/8002/z20260731_1130.pdf",
+  "file": "z20260731_1130.pdf"
+ },
+ {
+  "year": 8,
+  "dept": "経理課",
+  "month": 8,
+  "label": "8月（PDF：202KB）",
+  "url": "https://www.city.setagaya.lg.jp/documents/8002/z20260831_1130.pdf",
+  "file": "z20260831_1130.pdf"
+ },
+ {
+  "year": 8,
+  "dept": "経理課",
+  "month": 9,
+  "label": "9月（PDF：201KB）",
+  "url": "https://www.city.setagaya.lg.jp/documents/8002/z20260930_1130.pdf",
+  "file": "z20260930_1130.pdf"
  },
  {
   "year": 8,
@@ -30,6 +62,22 @@
   "label": "5月（PDF：105KB）",
   "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202605.pdf",
   "file": "z3202605.pdf"
+ },
+ {
+  "year": 8,
+  "dept": "教育総務課",
+  "month": 6,
+  "label": "6月（PDF：173KB）",
+  "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202606.pdf",
+  "file": "z3202606.pdf"
+ },
+ {
+  "year": 8,
+  "dept": "教育総務課",
+  "month": 7,
+  "label": "7月（PDF：172KB）",
+  "url": "https://www.city.setagaya.lg.jp/documents/8002/z3202607.pdf",
+  "file": "z3202607.pdf"
  },
  {
   "year": 7,

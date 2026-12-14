@@ -418,6 +418,9 @@ code { font: 13px ui-monospace, Menlo, monospace; background: var(--surface-2); 
 .crow-hit { display: block; margin-top: 3px; font-size: 12.5px; color: var(--ink-2); overflow-wrap: anywhere; }
 .tag.warn { border-color: var(--accent-ink); color: var(--accent-ink); font-weight: 700; }
 .tag.link { background: var(--bar); border-color: var(--bar); color: var(--surface); font-weight: 700; }
+/* 区が売った契約: 区が払う額ではないので、札は点線、額はうすく（合計に入れない） */
+.tag.sold { border-style: dashed; border-color: var(--accent-ink); color: var(--accent-ink); font-weight: 700; }
+.crow-amt b.sold, .khead-amt.sold .bignum b { color: var(--ink-2); }
 .cond { display: block; margin-top: 3px; font-size: 13.5px; color: var(--accent-ink); font-weight: 700; }
 
 /* 場所・対象の札 */
@@ -530,3 +533,106 @@ table.spell th { white-space: normal; font-weight: 400; overflow-wrap: anywhere;
 .toc a:hover { border-color: var(--ink); }
 .toc a span { font: 700 14.5px var(--round); }
 .toc a small { color: var(--ink-2); font-size: 12px; }
+
+/* ---- オープニング（約5秒）。出す・閉じるは opening.js。動きの時刻はここで決めている ---- */
+.opening-screen { display: none; }
+html.opening, html.opening body { overflow: hidden; }
+html.opening .opening-screen {
+  display: flex; position: fixed; inset: 0; z-index: 200; align-items: center; justify-content: center; overflow: hidden;
+  background: var(--bg); color: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, -40vh 100%); transition: clip-path .55s cubic-bezier(.65, 0, .35, 1);
+}
+/* 閉じるとき: 左から右へ、ななめに開いて、うしろのホームを見せる */
+html.opening-leave .opening-screen { clip-path: polygon(calc(100% + 40vh) 0, calc(100% + 40vh) 0, 100% 100%, 100% 100%); pointer-events: none; }
+/* 開いていくふちに、朱色の帯をそえる（地の色がホームと同じなので、ふちが見えるように）。かたむきは 40vh ÷ 100vh */
+.opening-screen::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 12px; background: var(--accent); opacity: 0; transform-origin: top left; transform: translateX(0) skewX(-21.8deg); transition: transform .55s cubic-bezier(.65, 0, .35, 1); }
+html.opening-leave .opening-screen::after { opacity: 1; transform: translateX(calc(100vw + 40vh)) skewX(-21.8deg); }
+.op-in { width: 100%; max-width: 1040px; padding: 24px clamp(16px, 4vw, 40px); display: flex; flex-direction: column; gap: clamp(14px, 3vh, 28px); }
+.op-brand { display: flex; align-items: center; gap: 8px; font: 700 14px var(--round); letter-spacing: .05em; animation: op-up .5s ease-out .05s both; }
+.op-brand .brand-mark { width: 30px; height: 30px; }
+.op-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.op-title { font: 700 clamp(24px, 4.6vw, 46px)/1 var(--round); letter-spacing: .03em; font-feature-settings: "palt"; }
+/* ホームの最初の画面と同じ絵（給食・清掃・システム）。閉じると、同じ絵のあるホームにつながる */
+.op-deco { flex: none; display: flex; align-items: center; gap: clamp(10px, 2.4vw, 28px); padding-right: clamp(0px, 3vw, 40px); }
+.op-deco .pict { width: clamp(72px, 9.5vw, 112px); height: auto; aspect-ratio: 1; animation: op-pop .4s cubic-bezier(.3, 1.4, .5, 1) both; }
+.op-deco .pict:nth-child(1) { animation-delay: .32s; rotate: -6deg; } .op-deco .pict:nth-child(2) { animation-delay: .44s; rotate: 5deg; translate: 0 14px; } .op-deco .pict:nth-child(3) { animation-delay: .56s; rotate: -3deg; }
+.op-title span { display: table; background: var(--surface); padding: .26em .42em .22em; margin-bottom: .2em; border-radius: 4px; animation: op-up .5s ease-out .15s both; }
+.op-title span + span { animation-delay: .3s; margin-bottom: 0; }
+.op-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.op-step { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px; animation: op-up .5s cubic-bezier(.2, .7, .2, 1) both; }
+.op-step.s1 { animation-delay: .7s; } .op-step.s2 { animation-delay: 1.9s; } .op-step.s3 { animation-delay: 3.1s; }
+.op-head { display: flex; align-items: center; gap: 10px; }
+.op-n { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--surface); font: 700 18px/1 var(--cond); display: grid; place-items: center; }
+.op-head strong { display: block; font: 700 17px/1.35 var(--round); font-feature-settings: "palt"; }
+.op-head small { display: block; font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
+.op-head strong, .op-head small { word-break: keep-all; overflow-wrap: anywhere; }
+.op-demo { display: flex; flex-direction: column; justify-content: center; gap: 7px; min-height: 108px; font-size: 12px; color: var(--ink-2); }
+/* 1 分野の絵がならび、1つがえらばれる */
+.op-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.op-tile { display: grid; justify-items: center; gap: 1px; padding: 5px 2px 3px; border-radius: 10px; border: 2px solid transparent; animation: op-pop .32s cubic-bezier(.3, 1.4, .5, 1) both; }
+.op-tile .pict { width: 34px; height: 34px; stroke-width: 3; }
+.op-tile small { font: 700 11px/1.3 var(--round); color: var(--ink); }
+.op-tile:nth-child(1) { animation-delay: .95s; } .op-tile:nth-child(2) { animation-delay: 1.02s; } .op-tile:nth-child(3) { animation-delay: 1.09s; }
+.op-tile:nth-child(4) { animation-delay: 1.16s; } .op-tile:nth-child(5) { animation-delay: 1.23s; } .op-tile:nth-child(6) { animation-delay: 1.3s; }
+.op-tile.pick { animation: op-pop .32s cubic-bezier(.3, 1.4, .5, 1) .95s both, op-pick .3s ease-out 1.55s both; }
+/* 2 相手の名前のよこに、金額の棒がのびる */
+.op-cap span { white-space: nowrap; }
+.op-cap { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: 10px; font: 700 11px var(--round); animation: op-fade .3s ease-out 2.05s both; }
+.op-bar { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: 10px; align-items: center; height: 22px; }
+.op-bar b { display: block; height: 9px; width: var(--n); border-radius: 5px; background: var(--line); animation: op-fade .3s ease-out both; }
+.op-bar i { display: block; height: 14px; width: var(--w); border-radius: 0 4px 4px 0; background: var(--bar); transform-origin: left; animation: op-grow .7s cubic-bezier(.2, .8, .2, 1) both; }
+.op-bar:nth-child(2) b { animation-delay: 2.1s; } .op-bar:nth-child(3) b { animation-delay: 2.18s; } .op-bar:nth-child(4) b { animation-delay: 2.26s; }
+.op-bar:nth-child(2) i { animation-delay: 2.2s; } .op-bar:nth-child(3) i { animation-delay: 2.3s; } .op-bar:nth-child(4) i { animation-delay: 2.4s; }
+/* 3 年度の棒が立ち、原本のPDFへ */
+.op-years { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.op-cols { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; align-items: end; height: 100px; max-width: 190px; }
+.op-cols span { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; align-items: end; justify-items: stretch; text-align: center; }
+.op-cols i { display: block; height: var(--h); border-radius: 4px 4px 0 0; background: var(--bar); transform-origin: bottom; animation: op-rise .6s cubic-bezier(.2, .8, .2, 1) both; }
+.op-cols .hot i { background: var(--hot); }
+.op-cols .part i { background: repeating-linear-gradient(135deg, var(--bar) 0 4px, var(--bar-soft) 4px 7px); }
+.op-cols small { font: 700 10.5px/1.6 var(--round); white-space: nowrap; }
+.op-cols span:nth-child(1) i { animation-delay: 3.3s; } .op-cols span:nth-child(2) i { animation-delay: 3.4s; }
+.op-cols span:nth-child(3) i { animation-delay: 3.5s; } .op-cols span:nth-child(4) i { animation-delay: 3.6s; }
+.op-doc { flex: none; display: flex; align-items: center; gap: 5px; border: 1.5px solid var(--ink); border-radius: 999px; padding: 4px 11px 4px 8px; font: 700 12px var(--round); color: var(--ink); margin-bottom: 20px; animation: op-fade .3s ease-out 3.75s both, op-hit .35s ease-out 4s both; }
+.op-doc svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.op-foot { display: flex; align-items: center; gap: 16px; animation: op-fade .4s ease-out .3s both; }
+.op-progress { flex: 1; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 16%, transparent); overflow: hidden; }
+.op-progress i { display: block; height: 100%; background: var(--ink); transform-origin: left; animation: op-grow 4.5s linear both; }
+.op-skip { flex: none; min-height: 44px; padding: 0 8px; background: none; border: 0; color: var(--ink); font: 700 14px var(--round); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+@keyframes op-up { from { opacity: 0; transform: translateY(14px); } }
+@keyframes op-fade { from { opacity: 0; } }
+@keyframes op-pop { from { opacity: 0; transform: scale(.6); } }
+@keyframes op-grow { from { transform: scaleX(0); } }
+@keyframes op-rise { from { transform: scaleY(0); } }
+@keyframes op-pick { to { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); } }
+@keyframes op-hit { to { background: var(--ink); color: var(--surface); } }
+@media (max-width: 760px) {
+  .op-in { gap: 12px; }
+  .op-deco { display: none; }
+  .op-steps { grid-template-columns: 1fr; gap: 10px; }
+  .op-step { flex-direction: row; align-items: center; gap: 12px; padding: 10px 12px; }
+  .op-head { flex: 0 0 41%; align-items: flex-start; gap: 8px; }
+  .op-n { width: 26px; height: 26px; font-size: 15px; }
+  .op-head strong { font-size: 14.5px; }
+  .op-head small { font-size: 11.5px; }
+  .op-demo { flex: 1; min-width: 0; min-height: 84px; gap: 5px; }
+  .op-tiles { gap: 2px; }
+  .op-tile { padding: 3px 0 2px; }
+  .op-tile:nth-child(n+4) { display: none; }
+  .op-tile .pict { width: 30px; height: 30px; }
+  .op-tile small { font-size: 10px; }
+  .op-bar { height: 18px; }
+  .op-years { flex-direction: column-reverse; align-items: stretch; justify-content: center; gap: 4px; }
+  .op-cols { flex: none; height: 62px; max-width: none; gap: 4px; }
+  .op-doc { align-self: flex-end; margin-bottom: 0; padding: 2px 8px 2px 6px; font-size: 11px; }
+}
+@media (max-width: 360px) { .op-cap, .op-bar { grid-template-columns: 46% minmax(0, 1fr); gap: 6px; } .op-cap { font-size: 10px; } }
+@media (max-height: 600px) { .op-brand { display: none; } .op-demo { min-height: 0; } .op-cols { height: 60px; } }
+/* 動きを減らす設定のとき（自動では出さない。「もう一度見る」で出したときは、動かさずに全部見せる） */
+@media (prefers-reduced-motion: reduce) {
+  .opening-screen * { animation: none !important; }
+  html.opening .opening-screen, .opening-screen::after { transition: none; }
+  .op-tile.pick { border-color: var(--accent); }
+}
+@media print { .opening-screen { display: none !important; } }
+.replay { background: none; border: 0; padding: 6px 0; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }

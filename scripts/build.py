@@ -69,6 +69,12 @@ def fiscal(d):
     return d.year if d.month >= 4 else d.year - 1
 
 
+def sold(title):
+    """区が持っている物を売った契約か（「清掃車両の売却」など）。お金は区に入るので、区が払う額の合計には入れない。
+    「〜の処理委託及び売払代金徴収事務委託」のような、区がお金を払う委託はのぞく。"""
+    return bool(re.search(r"売却|売払|払下げ|払い下げ", title)) and "委託" not in title
+
+
 def company_of(vendor):
     """相手方の表記 → (会社としてまとめる名前, 支店・部署名)。"""
     k = nfkc(vendor)
@@ -191,12 +197,13 @@ def main():
                 flags += "x" if len(title) >= TITLE_LIMIT else ""
                 flags += "m" if p.get("manual") else ""
                 flags += "r" if p.get("decoded") else ""
+                flags += "s" if sold(t) else ""
                 recs.append({
                     "id": f"{Path(e['file']).stem}-{p['page']}-{ri}", "fy": e["fy"], "d": d, "e": end, "t": title, "v": vendor,
                     "a": amount, "o": 1 if sect == "教育委員会" else 0, "s": si, "p": p["page"], "f": flags, "floor": floor, "pp": printed,
                 })
                 n += 1
-                total += amount
+                total += 0 if "s" in flags else amount
         e.update(n=n, sum=total, pages=len(pages[e["file"]]))
 
     for r in recs:
@@ -296,7 +303,11 @@ def main():
             base = merged.get(company_of(bid[0])[0], company_of(bid[0])[0])
             bid.append(cid.get(base, -1))
     extra = {r["id"]: r["x"] for r in recs if r["x"]}
-    (OUT / "contracts.json").write_text(json.dumps({"cols": cols, "rows": rows, "companies": companies, "extra": extra, "links": links}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # 区が資料を差しかえて番号が変わった契約（前の番号 → いまの番号）。前に共有されたリンクからも開けるようにする
+    ids = {r["id"] for r in recs}
+    alias_path = BASE / "data" / "id-aliases.json"
+    alias = {k: v for k, v in json.loads(alias_path.read_text(encoding="utf-8")).items() if k not in ids and v in ids} if alias_path.exists() else {}
+    (OUT / "contracts.json").write_text(json.dumps({"cols": cols, "rows": rows, "companies": companies, "extra": extra, "links": links, "alias": alias}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     years = sorted({r["fy"] for r in recs})
     floors = {}
@@ -309,7 +320,7 @@ def main():
     for k in KINDS:
         rs = [r for r in recs if r["src"] == k["id"]]
         kinds.append(k | {
-            "n": len(rs), "sum": sum(r["a"] or 0 for r in rs), "noAmount": sum(1 for r in rs if r["a"] is None),
+            "n": len(rs), "sum": sum(r["a"] or 0 for r in rs if "s" not in r["f"]), "noAmount": sum(1 for r in rs if r["a"] is None),
             "from": min(r["d"] for r in rs).isoformat(), "to": max(r["d"] for r in rs).isoformat(),
             "byYear": {str(y): {"n": sum(1 for r in rs if r["fy"] == y), "to": max((r["d"] for r in rs if r["fy"] == y), default=None) and max(r["d"] for r in rs if r["fy"] == y).isoformat()} for y in years},
             "manual": sum(1 for r in rs if "m" in r["f"]),
@@ -327,12 +338,14 @@ def main():
         "merged": [{"from": a, "to": b} for a, b in sorted(merged.items())],
         "series": len(series),
         "count": len(recs),
-        "sum": sum(r["a"] or 0 for r in recs),
+        "sum": sum(r["a"] or 0 for r in recs if "s" not in r["f"]),
+        "sold": {"n": sum(1 for r in recs if "s" in r["f"]), "sum": sum(r["a"] or 0 for r in recs if "s" in r["f"])},  # 区が売った契約（合計に入れない）
         "kinds": kinds,
         "extraInfo": extra_info,
         "places": [{"id": p["id"], "name": p["name"], "words": p["words"]} for p in pconf["places"]],
         "placeNote": pconf["note"],
         "facilities": fac,
+        "revisions": json.loads((BASE / "data" / "revisions.json").read_text(encoding="utf-8")) if (BASE / "data" / "revisions.json").exists() else [],
         "linkNote": lconf["note"],
     }
     (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -376,7 +389,8 @@ def load_extra(recs, src_out):
         sidx[s["file"]] = len(src_out)
         src_out.append({"kind": kind, "name": name, "url": s["url"], "file": s["file"], "pages": pages.get(s["file"], 0), "n": 0, "sum": 0,
                         "fy": 2018 + s["year"] if kind == "k" else None, "dept": s.get("dept") or "経理課", "month": s.get("month")})
-    info = {"fucho": 0, "before": 0, "dup": 0, "csv": data.get("csv", {})}
+    info = {"fucho": 0, "before": 0, "later": [], "dup": 0, "csv": data.get("csv", {})}
+    last_fy = max(e["fy"] for e in src_out if e.get("fy"))  # 随意契約（物品・委託）が入っている最後の年度
     kouji, floors_k = {}, {}
     out = []
     for r in data["records"]:
@@ -390,12 +404,17 @@ def load_extra(recs, src_out):
             info["before"] += 1
             continue
         title, vendor = squash(r["t"]), squash(r["v"].replace("\u3000", " "))
+        if fy > last_fy:
+            # まだ始まっていない年度の契約（見積合せで、翌年度の4月1日から始まる単価契約など）。その年度の資料がそろってから入れる
+            info["later"].append({"fy": fy, "d": r["d"], "t": title, "v": vendor, "kind": kind, "s": sidx[r["file"]], "p": r["page"]})
+            continue
         t = nfkc(title + (r.get("atext") or ""))
         flags = ("u" if "単価契約" in t else "") + ("l" if "長期継続契約" in t else "") + ("g" if "概算契約" in t else "") + ("d" if "債務負担行為" in t else "")
         flags += "y" if (e - d).days > 366 else ""
         flags += "m" if r.get("manual") else ""
         flags += "c" if r.get("fromcsv") or r.get("fixed") else ""
         flags += "w" if kind == "k" and fiscal(d) != fy else ""
+        flags += "s" if sold(nfkc(title)) else ""
         if kind == "k":
             m = re.search(r"[（(]\s*([0-9０-９]+)万円超", r.get("head") or "")
             if m:
@@ -435,7 +454,7 @@ def load_extra(recs, src_out):
     for rec in keep:
         e = src_out[rec["s"]]
         e["n"] += 1
-        e["sum"] += rec["a"] or 0
+        e["sum"] += 0 if "s" in rec["f"] else rec["a"] or 0
     recs += keep
     info["floorsK"] = {str(y): v for y, v in sorted(floors_k.items())}
     info["tax"] = [sum(1 for r in keep if r["src"] == "m" and r["a"] and r["x"].get("win")), sum(1 for r in keep if r["src"] == "m" and r["a"] and r["x"].get("win") and abs(r["a"] - r["x"]["win"] * 1.1) < 1)]
