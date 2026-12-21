@@ -6,7 +6,7 @@
 - 対象: 令和5年度（2023）〜令和8年度（2026、途中まで）。7,037件、契約金額の合計 約2,270億円（金額がのっている契約の合計。区が売った契約はのぞく。2026-12-15 更新時点）
 - 出典: 世田谷区 財務部経理課契約係が公表している4つの資料（下の表）
 - 公開URL: https://keiyaku.civictech-setagaya.org/
-- GitHub: https://github.com/ogukazu7627-sys/setagaya-keiyaku （非公開リポジトリ）
+- GitHub: https://github.com/ogukazu7627-sys/setagaya-keiyaku （公開リポジトリ。2026-12-22 に公開）
 - 配信: Vercel の独立プロジェクト `setagaya-keiyaku`。公開対象は `site/` のみ。世田谷みらい議会・政務活動費サイトとは別に管理する。
 
 ## のっている範囲
